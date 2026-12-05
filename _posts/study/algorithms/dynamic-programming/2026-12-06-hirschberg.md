@@ -1,5 +1,5 @@
 ---
-title: "Hirschberg: 선형 공간으로 LCS를 복원하는 분할 정복"
+title: "Hirschberg"
 permalink: /study/algorithms/dynamic-programming/hirschberg/
 date: 2026-12-06 00:00:02 +0900
 last_modified_at: 2026-12-06

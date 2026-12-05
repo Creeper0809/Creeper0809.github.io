@@ -1,5 +1,5 @@
 ---
-title: "Needleman–Wunsch: 점수로 구하는 두 문자열의 전역 정렬"
+title: "Needleman–Wunsch"
 permalink: /study/algorithms/dynamic-programming/needleman-wunsch/
 date: 2026-12-06 00:00:01 +0900
 last_modified_at: 2026-12-06
