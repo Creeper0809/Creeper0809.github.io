@@ -14,7 +14,7 @@ layout: default
   {% endunless %}
 {% endif %}
 
-<div id="main" role="main">
+<div id="main" role="main"{% if page.id %} class="reading-layout{% if page.author_profile or layout.author_profile or page.sidebar %} reading-layout--profile{% endif %}{% if page.toc %} reading-layout--toc{% endif %}"{% endif %}>
   {% include sidebar.html %}
 
   <article class="page" itemscope itemtype="https://schema.org/CreativeWork">

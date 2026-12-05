@@ -1,0 +1,61 @@
+/* Post layout: reserve compact sidebars and give the remaining space to text. */
+#main.reading-layout {
+  max-width: 1600px;
+}
+
+@media (min-width: 1024px) {
+  #main.reading-layout {
+    --reading-profile-space: 0px;
+    padding-inline: 24px;
+  }
+
+  #main.reading-layout--profile {
+    --reading-profile-space: 212px;
+  }
+
+  #main.reading-layout:not(.reading-layout--profile) {
+    max-width: 1280px;
+  }
+
+  #main.reading-layout > .sidebar {
+    width: 180px;
+    overflow-wrap: anywhere;
+  }
+
+  #main.reading-layout > .page,
+  #main.reading-layout > .page__related {
+    width: calc(100% - var(--reading-profile-space));
+    min-width: 0;
+    padding-right: 0;
+  }
+
+  /* Keep the TOC above the text until all three columns fit comfortably. */
+  #main.reading-layout .sidebar__right {
+    position: static;
+    float: none;
+    width: auto;
+    margin-right: 0;
+    padding-left: 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  #main.reading-layout--toc > .page {
+    padding-right: 248px;
+  }
+
+  #main.reading-layout--toc .sidebar__right {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 248px;
+    margin-right: -248px;
+    padding-left: 28px;
+  }
+
+  #main.reading-layout--toc .sidebar__right.sticky {
+    position: sticky;
+    top: 2em;
+    float: right;
+  }
+}
