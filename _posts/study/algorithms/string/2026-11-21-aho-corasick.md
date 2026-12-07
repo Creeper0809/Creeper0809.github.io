@@ -16,11 +16,6 @@ tags: ["문자열", "아호 코라식"]
 - [KMP](/study/algorithms/string/kmp/): 실패 함수(접두사 함수)로 문자열 패턴 매칭을 선형 시간에 처리
 </div>
 
-## 선행 지식
-
-- [KMP](/study/algorithms/string/kmp/)
-- [Trie](/study/algorithms/data-structure/trie/)
-
 ## 개요
 
 아호-코라식 알고리즘은 여러 개의 패턴 문자열을 동시에 찾을 수 있는 효율적인 문자열 매칭 알고리즘이다.

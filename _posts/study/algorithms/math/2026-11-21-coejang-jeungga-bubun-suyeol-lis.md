@@ -16,10 +16,6 @@ tags: ["수학", "최장 증가 부분 수열", "동적 계획법"]
 - [Binary Search](/study/algorithms/search/binary-search/): 단조성을 이용해 탐색 범위를 절반씩 줄이는 이분 탐색
 </div>
 
-## 선행 지식
-
-- 다이나믹 프로그래밍
-
 ## 설명
 
 최장 증가 부분 수열(Longest Increasing Subsequence)은 주어진 수열에서 증가하는 부분 수열 중 가장 긴 것을 찾는 문제이다.

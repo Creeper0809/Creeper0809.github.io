@@ -17,10 +17,6 @@ tags: ["수학", "암호학", "Shamir’s Secret Sharing"]
 - [Lagrange 보간법](/study/algorithms/math/lagrange-boganbeob/): 주어진 점들을 지나는 다항식의 값을 직접 보간하는 공식
 </div>
 
-## 선행 지식
-
-- [Lagrange 보간법](/study/algorithms/math/lagrange-boganbeob/)
-
 ## 1. 개요
 
 **Shamir's Secret Sharing (SSS)**은 1979년 Adi Shamir가 고안한 암호화 알고리즘으로, 하나의 비밀을 여러 조각으로 나누어 분산 저장하는 방식이다.

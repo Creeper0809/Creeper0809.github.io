@@ -16,10 +16,6 @@ tags: ["그래프", "크루스칼", "최소 스패닝 트리"]
 - [Union-Find](/study/algorithms/graph/union-find/): 서로소 집합의 합치기와 대표 원소 찾기를 거의 상수 시간에 처리
 </div>
 
-## 선행 지식
-
-- 유니온 파인드 (Union Find)
-
 ## 설명
 
 크루스칼(Kruskal) 알고리즘은 최소 비용 신장 트리(Minimum Spanning Tree)를 구하는 알고리즘 중 하나이다.
