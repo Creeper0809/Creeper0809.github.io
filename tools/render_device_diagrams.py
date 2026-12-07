@@ -427,60 +427,7 @@ def render_router_hop_header_rewrite() -> None:
     save_retina(img, OUT / "router-hop-header-rewrite.png", W, H)
 
 
-# ==============================================================================
-# DIAGRAM 3: Layer Spectrum (L1..L7) & Gateway Roles (Minimal chips, ZERO sentences)
-# ==============================================================================
-def render_router_vs_gateway() -> None:
-    W, H = 1280, 404
-    img = new_canvas(W, H)
-
-    tiers = [
-        ("L1", "Hub", "전기 신호", RED_BG, RED_BD, RED),
-        ("L2", "Switch", "MAC 주소", TEAL_BG, TEAL_BD, TEAL_DARK),
-        ("L3", "Router", "IP 라우팅", BLUE_BG, BLUE_BD, BLUE_DARK),
-        ("L3~L7", "Gateway", "경계 출입구", INDIGO_BG, INDIGO_BD, INDIGO),
-    ]
-    cw = 282
-    gap = 32
-    x_start = 28
-    for i, (layer, name, tag, fc, ec, tc) in enumerate(tiers):
-        x = x_start + i * (cw + gap)
-        shadow_box(img, x, 24, cw, 138, r=14, fill=WHITE, outline=ec, width=1.6, shadow_alpha=14)
-        d = ImageDraw.Draw(img)
-        draw_pill(d, x + 52, 56, layer, mono(11.0, "Bold"), fill=fc, outline=ec, text_color=tc, px=10, py=4, r=7)
-        d.text((sc(x + 24), sc(98)), name, font=mono(15.5, "Bold"), fill=INK, anchor="lm")
-        draw_pill(d, x + 76, 134, tag, kr(10.5, "Bold"), fill=fc, outline=ec, text_color=tc, px=10, py=3.5)
-        if i < 3:
-            draw_arrow(d, (x + cw + 4, 93), (x + cw + gap - 4, 93), color=SLATE_BD, width=2.0)
-
-    # Bottom panel: 3 Gateway archetypes using concise keyword chips only
-    shadow_box(img, 28, 196, 1224, 184, r=16, fill=WHITE, outline=INDIGO_BD, width=1.5, shadow_alpha=14)
-    d = ImageDraw.Draw(img)
-    draw_pill(d, 98, 228, "Gateway Roles", mono(11.0, "Bold"),
-              fill=INDIGO_BG, outline=INDIGO_BD, text_color=INDIGO, px=11, py=4, r=8)
-
-    roles = [
-        ("Default Gateway", "L3", ["LAN ↔ 외부망", "L3 Router"], BLUE_BG, BLUE_BD, BLUE_DARK),
-        ("NAT / VPN Gateway", "L3~L4", ["SNAT 변환", "암호화 터널"], TEAL_BG, TEAL_BD, TEAL_DARK),
-        ("API Gateway", "L7", ["HTTP 라우팅", "인증 / 제한"], INDIGO_BG, INDIGO_BD, INDIGO),
-    ]
-    rw = 374
-    rgap = 24
-    rx0 = 54
-    for i, (rt, layer, chips, fc, ec, tc) in enumerate(roles):
-        rx = rx0 + i * (rw + rgap)
-        d.rounded_rectangle((sc(rx), sc(258), sc(rx + rw), sc(356)), radius=sc(12),
-                            fill=fc, outline=ec, width=max(1, sc(1.4)))
-        d.text((sc(rx + 20), sc(286)), rt, font=mono(12.2, "Bold"), fill=tc, anchor="lm")
-        draw_pill(d, rx + rw - 42, 286, layer, mono(9.5, "Bold"), fill=WHITE, outline=ec, text_color=tc, px=7, py=2.5)
-        draw_pill(d, rx + 98, 328, chips[0], kr(10.2, "Bold"), fill=WHITE, outline=ec, text_color=INK, px=10, py=4)
-        draw_pill(d, rx + 266, 328, chips[1], kr(10.2, "Bold"), fill=WHITE, outline=ec, text_color=INK, px=10, py=4)
-
-    save_retina(img, OUT / "router-vs-gateway.png", W, H)
-
-
 if __name__ == "__main__":
     render_hub_vs_switch()
     render_router_hop_header_rewrite()
-    render_router_vs_gateway()
-    print("Rendered 3 device diagrams to", OUT)
+    print("Rendered 2 device diagrams to", OUT)
