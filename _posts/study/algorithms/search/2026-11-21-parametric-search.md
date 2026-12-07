@@ -7,7 +7,7 @@ categories: ["알고리즘"]
 tags: ["탐색", "이분 탐색", "파라메트릭 서치"]
 ---
 
-[상위 페이지 · Search](/study/algorithms/search/) · [이분 탐색](/study/algorithms/search/binary-search/)
+[카테고리](/categories/) · [이분 탐색](/study/algorithms/search/binary-search/)
 
 파라메트릭 서치는 최솟값이나 최댓값을 구하는 문제에서 답의 후보를 정하고, 그 값으로 조건을 만족할 수 있는지 검사하는 방법이다. 예를 들어 ‘최소 운반 용량은 얼마인가?’를 ‘용량이 X일 때 정해진 횟수 안에 모두 옮길 수 있는가?’로 바꾼다.
 

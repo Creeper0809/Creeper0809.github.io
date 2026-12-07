@@ -5,4 +5,4 @@ categories: ["알고리즘"]
 tags: ["탐색", "조합"]
 ---
 
-[상위 페이지 · Search](/study/algorithms/search/)
+[카테고리](/categories/)
