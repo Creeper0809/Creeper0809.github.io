@@ -262,98 +262,91 @@ def icon_switch(draw: ImageDraw.ImageDraw, cx: float, cy: float, color=TEAL, siz
 # DIAGRAM 1: Hub (L1 Flood to all ports) vs Switch (L2 MAC Table Unicast)
 # ==============================================================================
 def render_hub_vs_switch() -> None:
-    W, H = 1280, 450
+    W, H = 1280, 426
     img = new_canvas(W, H)
 
-    shadow_box(img, 28, 26, 596, 398, r=16, fill=WHITE, outline=CARD_BD, width=1.4, shadow_alpha=15)
-    shadow_box(img, 656, 26, 596, 398, r=16, fill=WHITE, outline=CARD_BD, width=1.4, shadow_alpha=15)
+    shadow_box(img, 28, 24, 596, 378, r=16, fill=WHITE, outline=CARD_BD, width=1.4, shadow_alpha=15)
+    shadow_box(img, 656, 24, 596, 378, r=16, fill=WHITE, outline=CARD_BD, width=1.4, shadow_alpha=15)
     d = ImageDraw.Draw(img)
 
     # --- Left: Hub (L1) ---
-    draw_pill(d, 90, 60, "L1 허브", kr(11.5, "Bold"), fill=RED_BG, outline=RED_BD, text_color=RED, px=11, py=4.5, r=8)
-    d.text((sc(142), sc(60)), "들어온 전기 신호를 모든 포트로 복제", font=kr(11.8, "Medium"), fill=INK_SUB, anchor="lm")
+    draw_pill(d, 90, 58, "L1 Hub", mono(11.5, "Bold"), fill=RED_BG, outline=RED_BD, text_color=RED, px=11, py=4.5, r=8)
+    draw_pill(d, 502, 58, "Broadcast / Half-Duplex", mono(9.5, "SemiBold"), fill=SLATE_BG, outline=SLATE_BD, text_color=INK_MUTED, px=8, py=3.5)
 
-    # PC-A (sender) -> Hub -> PC-B, PC-C, PC-D
-    shadow_box(img, 54, 186, 110, 78, r=11, fill=BLUE_BG, outline=BLUE_BD, width=1.4, shadow_alpha=9)
-    shadow_box(img, 232, 178, 128, 94, r=12, fill=RED_BG, outline=RED_BD, width=1.6, shadow_alpha=10)
-    dest_ys = [104, 194, 284]
+    shadow_box(img, 54, 178, 110, 74, r=11, fill=BLUE_BG, outline=BLUE_BD, width=1.4, shadow_alpha=9)
+    shadow_box(img, 232, 170, 128, 90, r=12, fill=RED_BG, outline=RED_BD, width=1.6, shadow_alpha=10)
+    dest_ys = [98, 184, 270]
     for idx, dy in enumerate(dest_ys):
         fc = TEAL_BG if idx == 0 else SLATE_BG
         ec = TEAL_BD if idx == 0 else SLATE_BD
-        shadow_box(img, 454, dy, 142, 66, r=10, fill=fc, outline=ec, width=1.3, shadow_alpha=8)
+        shadow_box(img, 454, dy, 142, 62, r=10, fill=fc, outline=ec, width=1.3, shadow_alpha=8)
     d = ImageDraw.Draw(img)
 
-    draw_centered_text(d, 109, 212, "PC-A (송신)", kr(11.2, "Bold"), BLUE_DARK)
-    draw_centered_text(d, 109, 236, "MAC-A → MAC-B", kr(9.4, "Regular"), INK_SUB)
+    draw_centered_text(d, 109, 203, "PC-A", mono(12.0, "Bold"), BLUE_DARK)
+    draw_centered_text(d, 109, 227, "AA → BB", kr(9.6, "Regular"), INK_SUB)
 
-    draw_centered_text(d, 296, 212, "허브 (Hub)", kr(12.2, "Bold"), RED)
-    draw_centered_text(d, 296, 238, "주소 판별 없음", kr(10.0, "Regular"), INK_SUB)
+    draw_centered_text(d, 296, 204, "Hub", mono(13.0, "Bold"), RED)
+    draw_centered_text(d, 296, 230, "L1 Signal", mono(9.8, "Regular"), INK_SUB)
 
     dest_info = [
-        ("PC-B (MAC-B)", "목적지 일치, 수신", TEAL_DARK, TEAL_DARK),
-        ("PC-C (MAC-C)", "불필요 수신 후 폐기", INK_SUB, RED),
-        ("PC-D (MAC-D)", "불필요 수신 후 폐기", INK_SUB, RED),
+        ("PC-B (BB)", "수신", TEAL_DARK, TEAL_DARK),
+        ("PC-C (CC)", "폐기", INK_SUB, RED),
+        ("PC-D (DD)", "폐기", INK_SUB, RED),
     ]
     for (t1, t2, c1, c2), dy in zip(dest_info, dest_ys):
-        draw_centered_text(d, 525, dy + 23, t1, kr(10.8, "Bold"), c1)
-        draw_centered_text(d, 525, dy + 46, t2, kr(9.4, "Regular"), c2)
+        draw_centered_text(d, 525, dy + 22, t1, mono(10.5, "Bold"), c1)
+        draw_centered_text(d, 525, dy + 44, t2, kr(9.8, "Bold"), c2)
 
-    draw_arrow(d, (164, 225), (232, 225), color=BLUE, width=2.4)
-    draw_bezier_arrow(d, (360, 206), (404, 206), (404, 137), (454, 137), color=RED, width=2.2)
-    draw_arrow(d, (360, 225), (454, 225), color=RED, width=2.2)
-    draw_bezier_arrow(d, (360, 244), (404, 244), (404, 317), (454, 317), color=RED, width=2.2)
+    draw_arrow(d, (164, 215), (232, 215), color=BLUE, width=2.4)
+    draw_bezier_arrow(d, (360, 198), (404, 198), (404, 129), (454, 129), color=RED, width=2.2)
+    draw_arrow(d, (360, 215), (454, 215), color=RED, width=2.2)
+    draw_bezier_arrow(d, (360, 232), (404, 232), (404, 301), (454, 301), color=RED, width=2.2)
 
-    draw_pill(d, 326, 384, "모든 포트가 하나의 충돌 도메인을 공유 (반이중)", kr(10.0, "Medium"),
-              fill=RED_BG, outline=RED_BD, text_color=RED, px=10, py=4)
+    draw_pill(d, 326, 368, "단일 충돌 도메인", kr(10.2, "Bold"),
+              fill=RED_BG, outline=RED_BD, text_color=RED, px=11, py=4)
 
     # --- Right: Switch (L2) ---
-    draw_pill(d, 724, 60, "L2 스위치", kr(11.5, "Bold"), fill=TEAL_BG, outline=TEAL_BD, text_color=TEAL_DARK, px=11, py=4.5, r=8)
-    d.text((sc(782), sc(60)), "MAC 주소 테이블로 목적지 포트만 선택", font=kr(11.8, "Medium"), fill=INK_SUB, anchor="lm")
+    draw_pill(d, 728, 58, "L2 Switch", mono(11.5, "Bold"), fill=TEAL_BG, outline=TEAL_BD, text_color=TEAL_DARK, px=11, py=4.5, r=8)
+    draw_pill(d, 1138, 58, "MAC Table / Full-Duplex", mono(9.5, "SemiBold"), fill=SLATE_BG, outline=SLATE_BD, text_color=INK_MUTED, px=8, py=3.5)
 
-    shadow_box(img, 682, 186, 110, 78, r=11, fill=BLUE_BG, outline=BLUE_BD, width=1.4, shadow_alpha=9)
-    shadow_box(img, 848, 134, 152, 180, r=12, fill=WHITE, outline=TEAL, width=1.6, shadow_alpha=12)
+    shadow_box(img, 682, 178, 110, 74, r=11, fill=BLUE_BG, outline=BLUE_BD, width=1.4, shadow_alpha=9)
+    shadow_box(img, 848, 126, 152, 178, r=12, fill=WHITE, outline=TEAL, width=1.6, shadow_alpha=12)
     for idx, dy in enumerate(dest_ys):
         fc = TEAL_BG if idx == 0 else SLATE_BG
         ec = TEAL_BD if idx == 0 else CARD_BD
-        shadow_box(img, 1082, dy, 142, 66, r=10, fill=fc, outline=ec, width=1.3, shadow_alpha=8)
+        shadow_box(img, 1082, dy, 142, 62, r=10, fill=fc, outline=ec, width=1.3, shadow_alpha=8)
     d = ImageDraw.Draw(img)
 
-    draw_centered_text(d, 737, 212, "PC-A (송신)", kr(11.2, "Bold"), BLUE_DARK)
-    draw_centered_text(d, 737, 236, "MAC-A → MAC-B", kr(9.4, "Regular"), INK_SUB)
+    draw_centered_text(d, 737, 203, "PC-A", mono(12.0, "Bold"), BLUE_DARK)
+    draw_centered_text(d, 737, 227, "AA → BB", kr(9.6, "Regular"), INK_SUB)
 
-    # Switch + Mini MAC table
-    draw_centered_text(d, 924, 158, "스위치 (Switch)", kr(11.8, "Bold"), TEAL_DARK)
-    draw_centered_text(d, 924, 180, "MAC Table", mono(9.5, "Bold"), INK_MUTED)
-    rows_mac = [
-        ("P1", "MAC-A", False),
-        ("P2", "MAC-B", True),
-        ("P3", "MAC-C", False),
-    ]
+    draw_centered_text(d, 924, 150, "Switch", mono(12.2, "Bold"), TEAL_DARK)
+    draw_centered_text(d, 924, 172, "MAC Table", mono(9.3, "Bold"), INK_MUTED)
+    rows_mac = [("P1", "AA", False), ("P2", "BB", True), ("P3", "CC", False)]
     for idx, (pt, mc, hit) in enumerate(rows_mac):
-        ry = 198 + idx * 34
+        ry = 190 + idx * 34
         d.rounded_rectangle((sc(862), sc(ry), sc(986), sc(ry + 28)), radius=sc(6),
                             fill=TEAL_BG if hit else SLATE_BG,
                             outline=TEAL_BD if hit else CARD_BD, width=max(1, sc(1.1)))
-        d.text((sc(874), sc(ry + 14)), pt, font=mono(9.8, "Bold"), fill=TEAL_DARK if hit else INK_MUTED, anchor="lm")
-        d.text((sc(974), sc(ry + 14)), mc, font=mono(9.8, "Bold" if hit else "Regular"), fill=TEAL_DARK if hit else INK_SUB, anchor="rm")
+        d.text((sc(876), sc(ry + 14)), pt, font=mono(9.8, "Bold"), fill=TEAL_DARK if hit else INK_MUTED, anchor="lm")
+        d.text((sc(972), sc(ry + 14)), mc, font=mono(9.8, "Bold" if hit else "Regular"), fill=TEAL_DARK if hit else INK_SUB, anchor="rm")
 
     dest_info_r = [
-        ("PC-B (Port 2)", "단독 포트로 전달", TEAL_DARK, TEAL_DARK),
-        ("PC-C (Port 3)", "프레임 미전송 (대기)", INK_MUTED, INK_MUTED),
-        ("PC-D (Port 4)", "프레임 미전송 (대기)", INK_MUTED, INK_MUTED),
+        ("PC-B (P2)", "전달", TEAL_DARK, TEAL_DARK),
+        ("PC-C (P3)", "대기", INK_MUTED, INK_MUTED),
+        ("PC-D (P4)", "대기", INK_MUTED, INK_MUTED),
     ]
     for (t1, t2, c1, c2), dy in zip(dest_info_r, dest_ys):
-        draw_centered_text(d, 1153, dy + 23, t1, kr(10.8, "Bold"), c1)
-        draw_centered_text(d, 1153, dy + 46, t2, kr(9.4, "Regular"), c2)
+        draw_centered_text(d, 1153, dy + 22, t1, mono(10.5, "Bold"), c1)
+        draw_centered_text(d, 1153, dy + 44, t2, kr(9.8, "Medium"), c2)
 
-    draw_arrow(d, (792, 225), (848, 225), color=BLUE, width=2.4)
-    draw_bezier_arrow(d, (1000, 206), (1038, 206), (1038, 137), (1082, 137), color=TEAL, width=2.5)
-    # Faint idle lines to C and D
-    dashed_line(d, 1000, 225, 1082, 225, color=CARD_BD, width=1.2, dash=4, gap=4)
-    dashed_line(d, 1000, 260, 1082, 317, color=CARD_BD, width=1.2, dash=4, gap=4)
+    draw_arrow(d, (792, 215), (848, 215), color=BLUE, width=2.4)
+    draw_bezier_arrow(d, (1000, 198), (1038, 198), (1038, 129), (1082, 129), color=TEAL, width=2.5)
+    dashed_line(d, 1000, 215, 1082, 215, color=CARD_BD, width=1.2, dash=4, gap=4)
+    dashed_line(d, 1000, 250, 1082, 301, color=CARD_BD, width=1.2, dash=4, gap=4)
 
-    draw_pill(d, 954, 384, "포트별 충돌 도메인 분리, 모르는 MAC만 Flooding", kr(10.0, "Medium"),
-              fill=TEAL_BG, outline=TEAL_BD, text_color=TEAL_DARK, px=10, py=4)
+    draw_pill(d, 954, 368, "포트별 충돌 도메인 분리", kr(10.2, "Bold"),
+              fill=TEAL_BG, outline=TEAL_BD, text_color=TEAL_DARK, px=11, py=4)
 
     save_retina(img, OUT / "hub-vs-switch.png", W, H)
 
@@ -383,120 +376,105 @@ def render_router_hop_header_rewrite() -> None:
 
     # Switch
     icon_switch(d, 373, 88, color=TEAL, size=18)
-    draw_centered_text(d, 373, 118, "L2 스위치", kr(11.8, "Bold"), TEAL_DARK)
-    draw_centered_text(d, 373, 138, "헤더 변경 없음", kr(9.6, "Regular"), INK_SUB)
+    draw_centered_text(d, 373, 118, "L2 Switch", mono(11.5, "Bold"), TEAL_DARK)
+    draw_centered_text(d, 373, 138, "L2 전달", kr(9.6, "Regular"), INK_SUB)
 
     # Router (Dual interface: R1 on LAN A, R2 on LAN B)
     icon_router(d, 674, 78, color=BLUE, size=20)
-    draw_centered_text(d, 674, 108, "L3 라우터 (기본 게이트웨이)", kr(12.0, "Bold"), BLUE_DARK)
+    draw_centered_text(d, 674, 108, "L3 Router (GW)", mono(12.0, "Bold"), BLUE_DARK)
     draw_pill(d, 606, 142, "eth0 / R1", mono(9.0, "SemiBold"), fill=WHITE, outline=BLUE_BD, text_color=INK_SUB, px=6, py=2.5)
     draw_pill(d, 742, 142, "eth1 / R2", mono(9.0, "SemiBold"), fill=WHITE, outline=BLUE_BD, text_color=INK_SUB, px=6, py=2.5)
 
     # Server
     icon_server(d, 1135, 82, color=TEAL, size=18)
-    draw_centered_text(d, 1135, 112, "목적지 서버", kr(12.2, "Bold"), INK)
+    draw_centered_text(d, 1135, 112, "Server", mono(12.0, "Bold"), INK)
     draw_centered_text(d, 1135, 132, "198.51.100.20", mono(9.6, "SemiBold"), BLUE_DARK)
     draw_centered_text(d, 1135, 150, "MAC: DD", mono(9.3, "Regular"), AMBER)
 
-    # Arrows across topology
     draw_arrow(d, (232, 111), (304, 111), color=INK_SUB, width=2.2)
     draw_arrow(d, (442, 111), (540, 111), color=INK_SUB, width=2.2)
     draw_arrow(d, (808, 111), (1044, 111), color=BLUE, width=2.4)
 
-    # Vertical dashed divider down center of card (x=640) showing Subnet A vs Subnet B
     dashed_line(d, 640, 178, 640, 392, color=SLATE_BD, width=1.4, dash=6, gap=4.5)
-    draw_pill(d, 334, 204, "구간 1: 내부 LAN (192.168.10.0/24)", kr(10.5, "Bold"), fill=SLATE_BG, outline=SLATE_BD, text_color=INK_SUB, px=10, py=3.5)
-    draw_pill(d, 946, 204, "구간 2: 목적지 망 (198.51.100.0/24)", kr(10.5, "Bold"), fill=SLATE_BG, outline=SLATE_BD, text_color=INK_SUB, px=10, py=3.5)
+    draw_pill(d, 334, 204, "192.168.10.0/24", mono(10.5, "Bold"), fill=SLATE_BG, outline=SLATE_BD, text_color=INK_SUB, px=10, py=3.5)
+    draw_pill(d, 946, 204, "198.51.100.0/24", mono(10.5, "Bold"), fill=SLATE_BG, outline=SLATE_BD, text_color=INK_SUB, px=10, py=3.5)
 
-    # Packet Card 1 (Left, LAN A) & Card 2 (Right, LAN B) symmetrically inside x=28..1252
     def draw_packet_card(x0: float, l2_text: str, l2_note: str, ttl_text: str, ttl_note: str, highlight_rewrite: bool) -> None:
         shadow_box(img, x0, 232, 560, 152, r=12, fill=WHITE, outline=BLUE_BD if highlight_rewrite else CARD_BD, width=1.4, shadow_alpha=10)
         dd = ImageDraw.Draw(img)
 
-        # L2 Header bar (Amber - changes per hop!)
         dd.rounded_rectangle((sc(x0 + 18), sc(248), sc(x0 + 542), sc(304)), radius=sc(9),
                              fill=AMBER_BG, outline=AMBER_BD, width=max(1, sc(1.4)))
         draw_pill(dd, x0 + 62, 276, "L2 MAC", mono(9.8, "Bold"), fill=WHITE, outline=AMBER_BD, text_color=AMBER, px=7, py=3)
-        dd.text((sc(x0 + 112), sc(276)), l2_text, font=kr(11.5, "Bold"), fill=INK, anchor="lm")
-        draw_pill(dd, x0 + 468, 276, l2_note, kr(9.3, "Bold"),
+        dd.text((sc(x0 + 116), sc(276)), l2_text, font=kr(12.2, "Bold"), fill=INK, anchor="lm")
+        draw_pill(dd, x0 + 474, 276, l2_note, kr(9.5, "Bold"),
                   fill=RED_BG if highlight_rewrite else WHITE,
                   outline=RED_BD if highlight_rewrite else AMBER_BD,
-                  text_color=RED if highlight_rewrite else AMBER, px=8, py=3)
+                  text_color=RED if highlight_rewrite else AMBER, px=9, py=3)
 
-        # L3 Header bar (Blue - IP stays constant, TTL decrements)
         dd.rounded_rectangle((sc(x0 + 18), sc(316), sc(x0 + 542), sc(372)), radius=sc(9),
                              fill=BLUE_BG, outline=BLUE_BD, width=max(1, sc(1.4)))
         draw_pill(dd, x0 + 62, 344, "L3 IP", mono(9.8, "Bold"), fill=WHITE, outline=BLUE_BD, text_color=BLUE_DARK, px=7, py=3)
-        dd.text((sc(x0 + 112), sc(344)), "192.168.10.25 → 198.51.100.20", font=kr(11.0, "Bold"), fill=BLUE_DARK, anchor="lm")
-        draw_pill(dd, x0 + 468, 344, f"{ttl_text} ({ttl_note})", kr(9.3, "Bold"),
+        dd.text((sc(x0 + 116), sc(344)), "192.168.10.25 → 198.51.100.20", font=kr(11.2, "Bold"), fill=BLUE_DARK, anchor="lm")
+        draw_pill(dd, x0 + 474, 344, f"{ttl_text} ({ttl_note})", kr(9.3, "Bold"),
                   fill=TEAL_BG if highlight_rewrite else WHITE,
                   outline=TEAL_BD if highlight_rewrite else BLUE_BD,
                   text_color=TEAL_DARK if highlight_rewrite else BLUE_DARK, px=8, py=3)
 
-    draw_packet_card(54, "출발 AA → 목적 R1 (라우터)", "현재 링크용", "TTL 64", "IP 고정", False)
-    draw_packet_card(666, "출발 R2 → 목적 DD (서버)", "홉마다 재작성", "TTL 63", "IP 유지, -1", True)
+    draw_packet_card(54, "AA → R1", "Link 1", "TTL 64", "IP 유지", False)
+    draw_packet_card(666, "R2 → DD", "MAC 재작성", "TTL 63", "TTL -1", True)
 
     save_retina(img, OUT / "router-hop-header-rewrite.png", W, H)
 
 
 # ==============================================================================
-# DIAGRAM 3: Layer Spectrum (L1..L7) & Router vs Gateway Roles
+# DIAGRAM 3: Layer Spectrum (L1..L7) & Gateway Roles (Minimal chips, ZERO sentences)
 # ==============================================================================
 def render_router_vs_gateway() -> None:
-    W, H = 1280, 450
+    W, H = 1280, 404
     img = new_canvas(W, H)
 
-    # Top row: 4 device tier cards across L1 -> L7
     tiers = [
-        ("L1", "허브 (Hub)", "전기 신호 복제", "주소 개념 없음", RED_BG, RED_BD, RED),
-        ("L2", "스위치 (Switch)", "MAC 테이블 전달", "같은 LAN 내부", TEAL_BG, TEAL_BD, TEAL_DARK),
-        ("L3", "라우터 (Router)", "IP 라우팅 테이블", "서로 다른 IP망 연결", BLUE_BG, BLUE_BD, BLUE_DARK),
-        ("L3~L7", "게이트웨이 (Gateway)", "네트워크 경계 출입구", "주소 / 프로토콜 변환", INDIGO_BG, INDIGO_BD, INDIGO),
+        ("L1", "Hub", "전기 신호", RED_BG, RED_BD, RED),
+        ("L2", "Switch", "MAC 주소", TEAL_BG, TEAL_BD, TEAL_DARK),
+        ("L3", "Router", "IP 라우팅", BLUE_BG, BLUE_BD, BLUE_DARK),
+        ("L3~L7", "Gateway", "경계 출입구", INDIGO_BG, INDIGO_BD, INDIGO),
     ]
     cw = 282
     gap = 32
     x_start = 28
-    for i, (layer, name, line1, line2, fc, ec, tc) in enumerate(tiers):
+    for i, (layer, name, tag, fc, ec, tc) in enumerate(tiers):
         x = x_start + i * (cw + gap)
-        shadow_box(img, x, 26, cw, 162, r=14, fill=WHITE, outline=ec, width=1.6, shadow_alpha=14)
+        shadow_box(img, x, 24, cw, 138, r=14, fill=WHITE, outline=ec, width=1.6, shadow_alpha=14)
         d = ImageDraw.Draw(img)
-        draw_pill(d, x + 52, 58, layer, mono(11.0, "Bold"), fill=fc, outline=ec, text_color=tc, px=10, py=4, r=7)
-        d.text((sc(x + 24), sc(98)), name, font=kr(13.8, "Bold"), fill=INK, anchor="lm")
-        d.text((sc(x + 24), sc(128)), line1, font=kr(11.2, "Medium"), fill=tc, anchor="lm")
-        d.text((sc(x + 24), sc(154)), line2, font=kr(10.5, "Regular"), fill=INK_SUB, anchor="lm")
+        draw_pill(d, x + 52, 56, layer, mono(11.0, "Bold"), fill=fc, outline=ec, text_color=tc, px=10, py=4, r=7)
+        d.text((sc(x + 24), sc(98)), name, font=mono(15.5, "Bold"), fill=INK, anchor="lm")
+        draw_pill(d, x + 76, 134, tag, kr(10.5, "Bold"), fill=fc, outline=ec, text_color=tc, px=10, py=3.5)
         if i < 3:
-            draw_arrow(d, (x + cw + 4, 107), (x + cw + gap - 4, 107), color=SLATE_BD, width=2.0)
+            draw_arrow(d, (x + cw + 4, 93), (x + cw + gap - 4, 93), color=SLATE_BD, width=2.0)
 
-    # Bottom wide panel: 3 real-world Gateway roles (explaining why Router != all Gateways)
-    shadow_box(img, 28, 224, 1224, 198, r=16, fill=WHITE, outline=INDIGO_BD, width=1.5, shadow_alpha=14)
+    # Bottom panel: 3 Gateway archetypes using concise keyword chips only
+    shadow_box(img, 28, 196, 1224, 184, r=16, fill=WHITE, outline=INDIGO_BD, width=1.5, shadow_alpha=14)
     d = ImageDraw.Draw(img)
-    draw_pill(d, 134, 258, "게이트웨이의 실무 역할 3가지", kr(11.2, "Bold"),
+    draw_pill(d, 98, 228, "Gateway Roles", mono(11.0, "Bold"),
               fill=INDIGO_BG, outline=INDIGO_BD, text_color=INDIGO, px=11, py=4, r=8)
-    d.text((sc(256), sc(258)), "게이트웨이는 서로 다른 네트워크나 계층이 맞닿는 경계의 '출입구 역할'을 뜻한다",
-           font=kr(11.0, "Regular"), fill=INK_SUB, anchor="lm")
 
     roles = [
-        ("기본 게이트웨이 (L3)", "Default Gateway",
-         "내 서브넷 바깥으로 나갈 때 처음 건네주는 출입구",
-         "실무에서 보통 L3 라우터가 이 역할을 맡는다", BLUE_BG, BLUE_BD, BLUE_DARK),
-        ("NAT / VPN 게이트웨이 (L3~L4)", "Network Boundary",
-         "사설 IP를 공인 IP로 바꾸거나 암호화 터널을 열고 닫음",
-         "외부 공용망과 사내망 사이의 경계에서 동작한다", TEAL_BG, TEAL_BD, TEAL_DARK),
-        ("API 게이트웨이 (L7)", "Application Gateway",
-         "HTTP 경로 라우팅, 인증 검사, 속도 제한을 수행",
-         "IP 라우팅을 넘어 요청 내용(L7)을 해석해 분기한다", INDIGO_BG, INDIGO_BD, INDIGO),
+        ("Default Gateway", "L3", ["LAN ↔ 외부망", "L3 Router"], BLUE_BG, BLUE_BD, BLUE_DARK),
+        ("NAT / VPN Gateway", "L3~L4", ["SNAT 변환", "암호화 터널"], TEAL_BG, TEAL_BD, TEAL_DARK),
+        ("API Gateway", "L7", ["HTTP 라우팅", "인증 / 제한"], INDIGO_BG, INDIGO_BD, INDIGO),
     ]
     rw = 374
     rgap = 24
     rx0 = 54
-    for i, (rt, rsub, d1, d2, fc, ec, tc) in enumerate(roles):
+    for i, (rt, layer, chips, fc, ec, tc) in enumerate(roles):
         rx = rx0 + i * (rw + rgap)
-        d.rounded_rectangle((sc(rx), sc(288), sc(rx + rw), sc(400)), radius=sc(12),
+        d.rounded_rectangle((sc(rx), sc(258), sc(rx + rw), sc(356)), radius=sc(12),
                             fill=fc, outline=ec, width=max(1, sc(1.4)))
-        d.text((sc(rx + 18), sc(312)), rt, font=kr(12.2, "Bold"), fill=tc, anchor="lm")
-        d.text((sc(rx + rw - 18), sc(312)), rsub, font=mono(9.0, "Regular"), fill=INK_MUTED, anchor="rm")
-        d.text((sc(rx + 18), sc(348)), d1, font=kr(10.4, "Medium"), fill=INK, anchor="lm")
-        d.text((sc(rx + 18), sc(374)), d2, font=kr(9.8, "Regular"), fill=INK_SUB, anchor="lm")
+        d.text((sc(rx + 20), sc(286)), rt, font=mono(12.2, "Bold"), fill=tc, anchor="lm")
+        draw_pill(d, rx + rw - 42, 286, layer, mono(9.5, "Bold"), fill=WHITE, outline=ec, text_color=tc, px=7, py=2.5)
+        draw_pill(d, rx + 98, 328, chips[0], kr(10.2, "Bold"), fill=WHITE, outline=ec, text_color=INK, px=10, py=4)
+        draw_pill(d, rx + 266, 328, chips[1], kr(10.2, "Bold"), fill=WHITE, outline=ec, text_color=INK, px=10, py=4)
 
     save_retina(img, OUT / "router-vs-gateway.png", W, H)
 

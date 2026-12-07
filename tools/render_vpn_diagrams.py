@@ -319,7 +319,7 @@ def render_packet_flow() -> None:
 
     # Top bar inside client card
     icon_laptop(d, 58, 56, color=INK, size=18)
-    d.text((sc(80), sc(56)), "클라이언트 PC", font=kr(14.5, "Bold"), fill=INK, anchor="lm")
+    d.text((sc(80), sc(56)), "Client Host", font=mono(13.2, "Bold"), fill=INK, anchor="lm")
     draw_pill(d, 412, 56, "10.10.0.2", mono(11.5, "SemiBold"), fill=SLATE_BG, outline=SLATE_BD, text_color=INK)
 
     # Kernel space shaded lower half
@@ -336,14 +336,14 @@ def render_packet_flow() -> None:
     d = ImageDraw.Draw(img)
 
     # App card content
-    draw_centered_text(d, 143, 152, "애플리케이션", kr(13.5, "Bold"), INK)
-    draw_centered_text(d, 143, 178, "소켓으로 원본 패킷 전송", kr(10.5, "Regular"), INK_SUB)
+    draw_centered_text(d, 143, 152, "Application", mono(13.0, "Bold"), INK)
+    draw_centered_text(d, 143, 178, "Socket TX", mono(10.0, "Regular"), INK_MUTED)
     draw_pill(d, 143, 208, "dst 198.51.100.20", mono(10.0, "SemiBold"), fill=TEAL_BG, outline=TEAL_BD, text_color=TEAL_DARK, px=7, py=3.5)
 
     # VPN Client card content
-    icon_lock(d, 310, 150, color=BLUE, size=15)
-    d.text((sc(326), sc(151)), "VPN 클라이언트", font=kr(13.2, "Bold"), fill=BLUE_DARK, anchor="lm")
-    draw_centered_text(d, 362, 180, "원본 IP 패킷 통째로 암호화", kr(10.5, "Regular"), INK_SUB)
+    icon_lock(d, 306, 151, color=BLUE, size=15)
+    d.text((sc(322), sc(152)), "VPN Client", font=mono(12.5, "Bold"), fill=BLUE_DARK, anchor="lm")
+    draw_centered_text(d, 362, 180, "Encrypt / Encap", mono(10.0, "Regular"), INK_SUB)
     draw_pill(d, 362, 208, "+ Outer IP / UDP", mono(10.0, "SemiBold"), fill=WHITE, outline=BLUE_BD, text_color=BLUE_DARK, px=7, py=3.5)
 
     # Kernel Space Cards: Routing Table (left) & Interfaces tun0 / eth0 (right)
@@ -353,61 +353,52 @@ def render_packet_flow() -> None:
     d = ImageDraw.Draw(img)
 
     # Routing Table content
-    draw_centered_text(d, 143, 342, "OS 라우팅 테이블", kr(13.0, "Bold"), INK)
-    draw_centered_text(d, 143, 367, "Longest Prefix Match", mono(9.5, "Regular"), INK_MUTED)
-    draw_pill(d, 143, 396, "198.51.100.0/24", mono(10.0, "SemiBold"), fill=TEAL_BG, outline=TEAL_BD, text_color=TEAL_DARK, px=7, py=3)
-    draw_centered_text(d, 143, 428, "사내 대역은 tun0으로 분기", kr(10.0, "Medium"), TEAL_DARK)
+    draw_centered_text(d, 143, 344, "Routing Table", mono(12.2, "Bold"), INK)
+    draw_centered_text(d, 143, 368, "LPM", mono(9.5, "Regular"), INK_MUTED)
+    draw_pill(d, 143, 398, "198.51.100.0/24", mono(10.0, "SemiBold"), fill=TEAL_BG, outline=TEAL_BD, text_color=TEAL_DARK, px=7, py=3)
+    draw_centered_text(d, 143, 430, "dev tun0", mono(10.2, "Bold"), TEAL_DARK)
 
     # tun0 card
-    draw_pill(d, 310, 346, "tun0", mono(11.5, "Bold"), fill=WHITE, outline=TEAL_BD, text_color=TEAL_DARK, px=8, py=3.5)
-    d.text((sc(344), sc(346)), "가상 L3 인터페이스", font=kr(10.3, "Medium"), fill=INK_SUB, anchor="lm")
+    draw_pill(d, 312, 346, "tun0", mono(11.5, "Bold"), fill=WHITE, outline=TEAL_BD, text_color=TEAL_DARK, px=8, py=3.5)
+    d.text((sc(350), sc(346)), "L3 Virtual", font=mono(10.2, "Regular"), fill=INK_SUB, anchor="lm")
 
     # eth0 card
-    draw_pill(d, 310, 430, "eth0", mono(11.5, "Bold"), fill=SLATE_BG, outline=SLATE_BD, text_color=INK, px=8, py=3.5)
-    d.text((sc(344), sc(430)), "물리 네트워크 출구", font=kr(10.3, "Medium"), fill=INK_SUB, anchor="lm")
+    draw_pill(d, 312, 430, "eth0", mono(11.5, "Bold"), fill=SLATE_BG, outline=SLATE_BD, text_color=INK, px=8, py=3.5)
+    d.text((sc(350), sc(430)), "Physical NIC", font=mono(10.2, "Regular"), fill=INK_SUB, anchor="lm")
 
     # U-shaped path inside Client (Steps 1, 2, 3, 4)
-    # 1: App -> Routing Table (shifted slightly right so Kernel Space pill stays completely clear)
     draw_arrow(d, (162, 234), (162, 316), color=TEAL, width=2.2)
     draw_step_badge(d, 162, 266, "1", fill=TEAL)
 
-    # 2: Routing Table -> tun0
     draw_arrow(d, (232, 346), (272, 346), color=TEAL, width=2.2)
     draw_step_badge(d, 252, 346, "2", fill=TEAL)
 
-    # 3: tun0 UP across boundary -> VPN Client
     draw_arrow(d, (336, 316), (336, 234), color=TEAL, width=2.2)
     draw_step_badge(d, 336, 266, "3", fill=TEAL)
 
-    # 4: VPN Client DOWN across boundary -> eth0 (clean margin on right of tun0)
     draw_bezier_arrow(d, (414, 234), (474, 264), (474, 412), (448, 422), color=BLUE, width=2.3)
     draw_step_badge(d, 464, 332, "4", fill=BLUE)
 
     # --- Zone 2: Public Internet Tunnel (Center) ---
-    # Subtle tunnel pipe spanning from Client eth0 to Gateway
-    d.rounded_rectangle((sc(516), sc(146), sc(792), sc(386)), radius=sc(16),
+    d.rounded_rectangle((sc(516), sc(154), sc(792), sc(376)), radius=sc(16),
                         fill=BLUE_BG, outline=BLUE_BD, width=max(1, sc(1.3)))
-    dashed_line(d, 526, 178, 782, 178, color=BLUE_BD, width=1.1, dash=4, gap=4)
-    dashed_line(d, 526, 354, 782, 354, color=BLUE_BD, width=1.1, dash=4, gap=4)
-    icon_globe(d, 594, 162, color=BLUE_DARK, size=14)
-    d.text((sc(610), sc(162)), "공용 인터넷 (암호화 터널)", font=kr(11.5, "Bold"), fill=BLUE_DARK, anchor="lm")
+    dashed_line(d, 526, 186, 782, 186, color=BLUE_BD, width=1.1, dash=4, gap=4)
+    dashed_line(d, 526, 344, 782, 344, color=BLUE_BD, width=1.1, dash=4, gap=4)
+    icon_globe(d, 608, 170, color=BLUE_DARK, size=14)
+    d.text((sc(624), sc(170)), "Public Internet", font=mono(11.0, "Bold"), fill=BLUE_DARK, anchor="lm")
 
-    # Actual Nested Packet Envelope inside the tunnel!
-    shadow_box(img, 534, 198, 240, 134, r=12, fill=WHITE, outline=BLUE, width=1.6, shadow_alpha=16)
+    shadow_box(img, 534, 204, 240, 122, r=12, fill=WHITE, outline=BLUE, width=1.6, shadow_alpha=16)
     d = ImageDraw.Draw(img)
-    d.text((sc(548), sc(215)), "Outer UDP/IP", font=mono(10.0, "Bold"), fill=BLUE_DARK, anchor="lm")
-    draw_pill(d, 704, 215, "dst 203.0.113.10", mono(9.3, "SemiBold"), fill=BLUE_BG, outline=BLUE_BD, text_color=BLUE_DARK, px=6, py=2.5)
+    d.text((sc(548), sc(222)), "Outer UDP/IP", font=mono(10.0, "Bold"), fill=BLUE_DARK, anchor="lm")
+    draw_pill(d, 704, 222, "dst 203.0.113.10", mono(9.3, "SemiBold"), fill=BLUE_BG, outline=BLUE_BD, text_color=BLUE_DARK, px=6, py=2.5)
 
-    # Inner encrypted box sealed inside Outer packet
-    d.rounded_rectangle((sc(548), sc(236), sc(760), sc(318)), radius=sc(9),
+    d.rounded_rectangle((sc(548), sc(244), sc(760), sc(312)), radius=sc(9),
                         fill=INDIGO_BG, outline=INDIGO_BD, width=max(1, sc(1.4)))
-    icon_lock(d, 574, 264, color=INDIGO, size=15)
-    d.text((sc(592), sc(258)), "암호화된 원본 IP 패킷", font=kr(11.5, "Bold"), fill=INDIGO, anchor="lm")
-    d.text((sc(592), sc(278)), "10.10.0.2  /  198.51.100.20", font=mono(9.3, "Regular"), fill=INK_SUB, anchor="lm")
-    d.text((sc(654), sc(302)), "중간 라우터는 안쪽 IP와 본문을 볼 수 없음", font=kr(9.3, "Regular"), fill=INK_MUTED, anchor="mm")
+    icon_lock(d, 574, 278, color=INDIGO, size=15)
+    d.text((sc(594), sc(268)), "Encrypted Inner IP", font=mono(10.5, "Bold"), fill=INDIGO, anchor="lm")
+    d.text((sc(594), sc(290)), "10.10.0.2 → 198.51.100.20", font=kr(9.6, "Regular"), fill=INK_SUB, anchor="lm")
 
-    # Bottom annotation inside tunnel
-    draw_centered_text(d, 654, 370, "UDP 캡슐화 패킷 전달", kr(10.5, "Medium"), BLUE_DARK)
+    draw_centered_text(d, 654, 360, "UDP Tunnel", mono(10.2, "Bold"), BLUE_DARK)
 
     # Connector: Client eth0 -> Tunnel -> Gateway
     draw_bezier_arrow(d, (448, 438), (508, 438), (492, 266), (534, 266), color=BLUE, width=2.4)
@@ -418,44 +409,38 @@ def render_packet_flow() -> None:
     d = ImageDraw.Draw(img)
 
     icon_shield(d, 856, 56, color=BLUE, size=19)
-    d.text((sc(876), sc(56)), "VPN 게이트웨이와 사내망", font=kr(14.5, "Bold"), fill=INK, anchor="lm")
+    d.text((sc(876), sc(56)), "VPN Gateway & Internal", font=mono(13.2, "Bold"), fill=INK, anchor="lm")
 
-    # Gateway card (top-right)
     shadow_box(img, 852, 92, 374, 214, r=14, fill=BLUE_BG, outline=BLUE_BD, width=1.5, shadow_alpha=12)
     d = ImageDraw.Draw(img)
-    d.text((sc(874), sc(118)), "VPN 게이트웨이", font=kr(13.5, "Bold"), fill=BLUE_DARK, anchor="lm")
+    d.text((sc(874), sc(118)), "VPN Gateway", font=mono(13.0, "Bold"), fill=BLUE_DARK, anchor="lm")
     draw_pill(d, 1148, 118, "203.0.113.10", mono(11.0, "SemiBold"), fill=WHITE, outline=BLUE_BD, text_color=BLUE_DARK)
 
     # Stage A: Decapsulate & Decrypt
     shadow_box(img, 872, 144, 334, 62, r=10, fill=WHITE, outline=CARD_BD, width=1.2, shadow=False)
     d = ImageDraw.Draw(img)
     draw_step_badge(d, 896, 175, "6", fill=BLUE, r=10)
-    d.text((sc(918), sc(165)), "바깥 UDP/IP 제거 후 복호화", font=kr(11.8, "Bold"), fill=INK, anchor="lm")
-    d.text((sc(918), sc(187)), "원본 복원: 10.10.0.2 → 198.51.100.20", font=kr(10.2, "Regular"), fill=INK_SUB, anchor="lm")
+    d.text((sc(918), sc(165)), "Decap & Decrypt", font=mono(11.5, "Bold"), fill=INK, anchor="lm")
+    d.text((sc(918), sc(187)), "10.10.0.2 → 198.51.100.20", font=kr(10.0, "Regular"), fill=INK_SUB, anchor="lm")
 
     # Stage B: SNAT
     shadow_box(img, 872, 224, 334, 64, r=10, fill=WHITE, outline=CARD_BD, width=1.2, shadow=False)
     d = ImageDraw.Draw(img)
     draw_step_badge(d, 896, 256, "7", fill=TEAL, r=10)
-    d.text((sc(918), sc(245)), "SNAT (출발지 IP 변환)", font=kr(11.8, "Bold"), fill=INK, anchor="lm")
-    d.text((sc(918), sc(268)), "응답 경로 보장을 위해 출발지를 게이트웨이 IP로 변경", font=kr(10.0, "Regular"), fill=INK_SUB, anchor="lm")
+    d.text((sc(918), sc(245)), "SNAT", font=mono(11.8, "Bold"), fill=INK, anchor="lm")
+    d.text((sc(918), sc(268)), "src 10.10.0.2 → GW IP", font=kr(10.0, "Regular"), fill=INK_SUB, anchor="lm")
 
-    # Internal Arrow Stage A -> B
     draw_arrow(d, (1039, 206), (1039, 224), color=BLUE, width=1.8)
-
-    # Arrow from Tunnel to Gateway Stage 6
     draw_bezier_arrow(d, (774, 266), (812, 266), (812, 175), (872, 175), color=BLUE, width=2.4)
 
-    # Origin Server card (bottom-right)
-    shadow_box(img, 852, 356, 374, 112, r=14, fill=TEAL_BG, outline=TEAL_BD, width=1.5, shadow_alpha=12)
+    # Origin Server card
+    shadow_box(img, 852, 356, 374, 108, r=14, fill=TEAL_BG, outline=TEAL_BD, width=1.5, shadow_alpha=12)
     d = ImageDraw.Draw(img)
-    icon_server(d, 892, 412, color=TEAL, size=24)
-    d.text((sc(926), sc(386)), "사내 목적지 서버", font=kr(13.8, "Bold"), fill=TEAL_DARK, anchor="lm")
-    draw_pill(d, 1140, 386, "198.51.100.20", mono(11.0, "SemiBold"), fill=WHITE, outline=TEAL_BD, text_color=TEAL_DARK)
-    d.text((sc(926), sc(414)), "정상 IP 패킷으로 수신 후 응답 반환", font=kr(11.0, "Regular"), fill=INK_SUB, anchor="lm")
-    d.text((sc(926), sc(438)), "응답은 NAT 테이블을 거쳐 10.10.0.2로 복귀", font=kr(10.0, "Regular"), fill=INK_MUTED, anchor="lm")
+    icon_server(d, 892, 410, color=TEAL, size=24)
+    d.text((sc(926), sc(394)), "Origin Server", font=mono(13.2, "Bold"), fill=TEAL_DARK, anchor="lm")
+    draw_pill(d, 1140, 394, "198.51.100.20", mono(11.0, "SemiBold"), fill=WHITE, outline=TEAL_BD, text_color=TEAL_DARK)
+    d.text((sc(926), sc(426)), "dst 198.51.100.20 (L3)", font=mono(10.2, "Regular"), fill=INK_SUB, anchor="lm")
 
-    # Arrow Gateway -> Origin Server
     draw_arrow(d, (1039, 306), (1039, 356), color=TEAL, width=2.4)
     draw_step_badge(d, 1039, 330, "8", fill=TEAL, r=10)
 
@@ -466,104 +451,91 @@ def render_packet_flow() -> None:
 # DIAGRAM 2: Split-Tunneling vs Full-Tunneling (Clean Network Topology, NO prose wall)
 # ==============================================================================
 def render_split_vs_full() -> None:
-    W, H = 1280, 440
+    W, H = 1280, 424
     img = new_canvas(W, H)
 
-    # Two studio cards side-by-side
-    shadow_box(img, 28, 28, 596, 384, r=16, fill=WHITE, outline=CARD_BD, width=1.4, shadow_alpha=15)
-    shadow_box(img, 656, 28, 596, 384, r=16, fill=WHITE, outline=CARD_BD, width=1.4, shadow_alpha=15)
+    shadow_box(img, 28, 24, 596, 376, r=16, fill=WHITE, outline=CARD_BD, width=1.4, shadow_alpha=15)
+    shadow_box(img, 656, 24, 596, 376, r=16, fill=WHITE, outline=CARD_BD, width=1.4, shadow_alpha=15)
     d = ImageDraw.Draw(img)
 
     # --- Left Panel: Split-Tunneling ---
-    draw_pill(d, 116, 62, "Split-Tunneling", mono(12.0, "Bold"), fill=BLUE_BG, outline=BLUE_BD, text_color=BLUE_DARK, px=11, py=5, r=8)
-    d.text((sc(196), sc(62)), "사내 대역만 터널 경유", font=kr(12.0, "Medium"), fill=INK_SUB, anchor="lm")
+    draw_pill(d, 116, 58, "Split-Tunneling", mono(12.0, "Bold"), fill=BLUE_BG, outline=BLUE_BD, text_color=BLUE_DARK, px=11, py=5, r=8)
 
-    # Nodes (Left)
-    shadow_box(img, 54, 174, 128, 106, r=12, fill=WHITE, outline=CARD_BD, width=1.3, shadow_alpha=10)
-    shadow_box(img, 282, 104, 134, 96, r=12, fill=BLUE_BG, outline=BLUE_BD, width=1.5, shadow_alpha=10)
-    shadow_box(img, 470, 104, 128, 96, r=12, fill=TEAL_BG, outline=TEAL_BD, width=1.4, shadow_alpha=10)
-    shadow_box(img, 470, 274, 128, 96, r=12, fill=SLATE_BG, outline=SLATE_BD, width=1.3, shadow_alpha=10)
+    shadow_box(img, 54, 166, 128, 100, r=12, fill=WHITE, outline=CARD_BD, width=1.3, shadow_alpha=10)
+    shadow_box(img, 282, 98, 134, 92, r=12, fill=BLUE_BG, outline=BLUE_BD, width=1.5, shadow_alpha=10)
+    shadow_box(img, 470, 98, 128, 92, r=12, fill=TEAL_BG, outline=TEAL_BD, width=1.4, shadow_alpha=10)
+    shadow_box(img, 470, 266, 128, 92, r=12, fill=SLATE_BG, outline=SLATE_BD, width=1.3, shadow_alpha=10)
     d = ImageDraw.Draw(img)
 
-    icon_laptop(d, 118, 208, color=INK, size=20)
-    draw_centered_text(d, 118, 244, "클라이언트", kr(12.2, "Bold"), INK)
-    draw_centered_text(d, 118, 263, "라우팅 분기", kr(10.0, "Regular"), INK_MUTED)
+    icon_laptop(d, 118, 200, color=INK, size=20)
+    draw_centered_text(d, 118, 238, "Client", mono(12.0, "Bold"), INK)
 
-    icon_shield(d, 349, 134, color=BLUE, size=20)
-    draw_centered_text(d, 349, 166, "VPN 게이트웨이", kr(11.8, "Bold"), BLUE_DARK)
-    draw_centered_text(d, 349, 184, "203.0.113.10", mono(9.5, "Regular"), INK_SUB)
+    icon_shield(d, 349, 126, color=BLUE, size=20)
+    draw_centered_text(d, 349, 158, "VPN GW", mono(11.5, "Bold"), BLUE_DARK)
+    draw_centered_text(d, 349, 176, "203.0.113.10", mono(9.3, "Regular"), INK_SUB)
 
-    icon_server(d, 534, 134, color=TEAL, size=20)
-    draw_centered_text(d, 534, 166, "사내 서버", kr(11.8, "Bold"), TEAL_DARK)
-    draw_centered_text(d, 534, 184, "198.51.100.20", mono(9.5, "Regular"), INK_SUB)
+    icon_server(d, 534, 126, color=TEAL, size=20)
+    draw_centered_text(d, 534, 158, "Internal", mono(11.5, "Bold"), TEAL_DARK)
+    draw_centered_text(d, 534, 176, "198.51.100.20", mono(9.3, "Regular"), INK_SUB)
 
-    icon_globe(d, 534, 304, color=INK_SUB, size=20)
-    draw_centered_text(d, 534, 336, "외부 인터넷", kr(11.8, "Bold"), INK)
-    draw_centered_text(d, 534, 354, "일반 웹 트래픽", kr(9.8, "Regular"), INK_MUTED)
+    icon_globe(d, 534, 296, color=INK_SUB, size=20)
+    draw_centered_text(d, 534, 332, "Internet", mono(11.5, "Bold"), INK)
 
-    # Curves (Left)
-    draw_bezier_arrow(d, (182, 208), (234, 208), (226, 152), (282, 152), color=BLUE, width=2.4)
-    draw_pill(d, 224, 122, "198.51.100.0/24", mono(9.3, "SemiBold"), fill=BLUE_BG, outline=BLUE_BD, text_color=BLUE_DARK, px=6, py=3)
-    draw_pill(d, 224, 146, "via tun0", mono(9.0, "Regular"), fill=WHITE, outline=BLUE_BD, text_color=BLUE_DARK, px=6, py=2)
+    draw_bezier_arrow(d, (182, 200), (234, 200), (226, 144), (282, 144), color=BLUE, width=2.4)
+    draw_pill(d, 224, 116, "198.51.100.0/24", mono(9.3, "SemiBold"), fill=BLUE_BG, outline=BLUE_BD, text_color=BLUE_DARK, px=6, py=3)
+    draw_pill(d, 224, 140, "via tun0", mono(9.0, "Regular"), fill=WHITE, outline=BLUE_BD, text_color=BLUE_DARK, px=6, py=2)
 
-    draw_arrow(d, (416, 152), (470, 152), color=TEAL, width=2.2)
+    draw_arrow(d, (416, 144), (470, 144), color=TEAL, width=2.2)
 
-    draw_bezier_arrow(d, (182, 248), (290, 248), (330, 322), (470, 322), color=INK_MUTED, width=2.1, dashed=True)
-    draw_pill(d, 314, 314, "0.0.0.0/0  via eth0", mono(9.5, "SemiBold"), fill=WHITE, outline=SLATE_BD, text_color=INK_SUB, px=8, py=3.5)
+    draw_bezier_arrow(d, (182, 240), (290, 240), (330, 312), (470, 312), color=INK_MUTED, width=2.1, dashed=True)
+    draw_pill(d, 314, 304, "0.0.0.0/0  via eth0", mono(9.5, "SemiBold"), fill=WHITE, outline=SLATE_BD, text_color=INK_SUB, px=8, py=3.5)
 
     # --- Right Panel: Full-Tunneling ---
-    draw_pill(d, 742, 62, "Full-Tunneling", mono(12.0, "Bold"), fill=TEAL_BG, outline=TEAL_BD, text_color=TEAL_DARK, px=11, py=5, r=8)
-    d.text((sc(820), sc(62)), "모든 트래픽을 게이트웨이로 집중", font=kr(12.0, "Medium"), fill=INK_SUB, anchor="lm")
+    draw_pill(d, 742, 58, "Full-Tunneling", mono(12.0, "Bold"), fill=TEAL_BG, outline=TEAL_BD, text_color=TEAL_DARK, px=11, py=5, r=8)
 
-    # Nodes (Right)
-    shadow_box(img, 682, 174, 128, 106, r=12, fill=WHITE, outline=CARD_BD, width=1.3, shadow_alpha=10)
-    shadow_box(img, 904, 166, 144, 122, r=12, fill=TEAL_BG, outline=TEAL_BD, width=1.6, shadow_alpha=12)
-    shadow_box(img, 1098, 104, 128, 96, r=12, fill=BLUE_BG, outline=BLUE_BD, width=1.4, shadow_alpha=10)
-    shadow_box(img, 1098, 274, 128, 96, r=12, fill=SLATE_BG, outline=SLATE_BD, width=1.3, shadow_alpha=10)
+    shadow_box(img, 682, 166, 128, 100, r=12, fill=WHITE, outline=CARD_BD, width=1.3, shadow_alpha=10)
+    shadow_box(img, 904, 158, 144, 116, r=12, fill=TEAL_BG, outline=TEAL_BD, width=1.6, shadow_alpha=12)
+    shadow_box(img, 1098, 98, 128, 92, r=12, fill=BLUE_BG, outline=BLUE_BD, width=1.4, shadow_alpha=10)
+    shadow_box(img, 1098, 266, 128, 92, r=12, fill=SLATE_BG, outline=SLATE_BD, width=1.3, shadow_alpha=10)
     d = ImageDraw.Draw(img)
 
-    icon_laptop(d, 746, 208, color=INK, size=20)
-    draw_centered_text(d, 746, 244, "클라이언트", kr(12.2, "Bold"), INK)
-    draw_centered_text(d, 746, 263, "기본 경로 전환", kr(10.0, "Regular"), INK_MUTED)
+    icon_laptop(d, 746, 200, color=INK, size=20)
+    draw_centered_text(d, 746, 238, "Client", mono(12.0, "Bold"), INK)
 
-    icon_shield(d, 976, 198, color=TEAL, size=21)
-    draw_centered_text(d, 976, 232, "VPN 게이트웨이", kr(12.0, "Bold"), TEAL_DARK)
-    draw_pill(d, 976, 260, "중앙 정책 + 감사", kr(9.5, "Medium"), fill=WHITE, outline=TEAL_BD, text_color=TEAL_DARK, px=7, py=2.5)
+    icon_shield(d, 976, 190, color=TEAL, size=21)
+    draw_centered_text(d, 976, 224, "VPN GW", mono(11.8, "Bold"), TEAL_DARK)
+    draw_pill(d, 976, 250, "Policy / Audit", mono(9.0, "SemiBold"), fill=WHITE, outline=TEAL_BD, text_color=TEAL_DARK, px=7, py=2.5)
 
-    icon_server(d, 1162, 134, color=BLUE, size=20)
-    draw_centered_text(d, 1162, 166, "사내 서버", kr(11.8, "Bold"), BLUE_DARK)
-    draw_centered_text(d, 1162, 184, "198.51.100.20", mono(9.5, "Regular"), INK_SUB)
+    icon_server(d, 1162, 126, color=BLUE, size=20)
+    draw_centered_text(d, 1162, 158, "Internal", mono(11.5, "Bold"), BLUE_DARK)
+    draw_centered_text(d, 1162, 176, "198.51.100.20", mono(9.3, "Regular"), INK_SUB)
 
-    icon_globe(d, 1162, 304, color=INK_SUB, size=20)
-    draw_centered_text(d, 1162, 336, "외부 인터넷", kr(11.8, "Bold"), INK)
-    draw_centered_text(d, 1162, 354, "게이트웨이 경유", kr(9.8, "Regular"), INK_MUTED)
+    icon_globe(d, 1162, 296, color=INK_SUB, size=20)
+    draw_centered_text(d, 1162, 332, "Internet", mono(11.5, "Bold"), INK)
 
-    # Curves (Right)
-    draw_arrow(d, (810, 227), (904, 227), color=TEAL, width=2.6)
-    draw_pill(d, 856, 188, "0.0.0.0/0", mono(9.5, "Bold"), fill=TEAL_BG, outline=TEAL_BD, text_color=TEAL_DARK, px=6, py=3)
-    draw_pill(d, 856, 211, "via tun0", mono(9.0, "Regular"), fill=WHITE, outline=TEAL_BD, text_color=TEAL_DARK, px=6, py=2)
+    draw_arrow(d, (810, 216), (904, 216), color=TEAL, width=2.6)
+    draw_pill(d, 856, 178, "0.0.0.0/0", mono(9.5, "Bold"), fill=TEAL_BG, outline=TEAL_BD, text_color=TEAL_DARK, px=6, py=3)
+    draw_pill(d, 856, 201, "via tun0", mono(9.0, "Regular"), fill=WHITE, outline=TEAL_BD, text_color=TEAL_DARK, px=6, py=2)
 
-    draw_bezier_arrow(d, (1048, 206), (1076, 206), (1072, 152), (1098, 152), color=BLUE, width=2.2)
-    draw_bezier_arrow(d, (1048, 248), (1076, 248), (1072, 322), (1098, 322), color=INK_SUB, width=2.2)
+    draw_bezier_arrow(d, (1048, 196), (1076, 196), (1072, 144), (1098, 144), color=BLUE, width=2.2)
+    draw_bezier_arrow(d, (1048, 238), (1076, 238), (1072, 312), (1098, 312), color=INK_SUB, width=2.2)
 
-    # Host-route exception badge cleanly below client->gateway
-    draw_pill(d, 856, 354, "예외: 203.0.113.10/32 via eth0 (루프 방지)",
-              kr(9.6, "Medium"), fill=AMBER_BG, outline=AMBER_BD, text_color=AMBER, px=10, py=4.5, r=7)
+    draw_pill(d, 856, 344, "203.0.113.10/32 via eth0",
+              mono(9.5, "SemiBold"), fill=AMBER_BG, outline=AMBER_BD, text_color=AMBER, px=9, py=4, r=7)
 
     save_retina(img, OUT / "vpn-split-vs-full.png", W, H)
 
 
 # ==============================================================================
-# DIAGRAM 3: True Byte-Scale Ruler (0..1600 B) with Visual Overflow past 1500 B
+# DIAGRAM 3: True Byte-Scale Ruler (0..1600 B) - Minimal labels only
 # ==============================================================================
 def render_encapsulation_mtu() -> None:
-    W, H = 1280, 464
+    W, H = 1280, 444
     img = new_canvas(W, H)
 
-    shadow_box(img, 28, 26, 1224, 412, r=16, fill=WHITE, outline=CARD_BD, width=1.4, shadow_alpha=15)
+    shadow_box(img, 28, 24, 1224, 396, r=16, fill=WHITE, outline=CARD_BD, width=1.4, shadow_alpha=15)
     d = ImageDraw.Draw(img)
 
-    # Coordinate scale: 0 B .. 1620 B mapped to x = 236 .. 1196 (width = 960 px)
     X0 = 236.0
     MAX_B = 1620.0
     SCALE_W = 960.0
@@ -571,31 +543,28 @@ def render_encapsulation_mtu() -> None:
     def bx(byte_val: float) -> float:
         return X0 + (byte_val / MAX_B) * SCALE_W
 
-    # Top byte ruler
-    ruler_y = 74.0
+    ruler_y = 70.0
     d.line((sc(X0), sc(ruler_y), sc(bx(1600)), sc(ruler_y)), fill=SLATE_BD, width=max(1, sc(1.3)))
     for tick in (0, 400, 800, 1280, 1500, 1600):
         tx = bx(tick)
         t_col = RED if tick == 1500 else (BLUE if tick == 1280 else INK_MUTED)
         d.line((sc(tx), sc(ruler_y - 6), sc(tx), sc(ruler_y + 6)), fill=t_col, width=max(1, sc(1.5)))
         weight = "Bold" if tick in (1280, 1500) else "Regular"
-        d.text((sc(tx), sc(ruler_y - 16)), f"{tick} B", font=mono(10.0, weight), fill=t_col, anchor="mb")
+        d.text((sc(tx), sc(ruler_y - 15)), f"{tick} B", font=mono(10.0, weight), fill=t_col, anchor="mb")
 
-    # Vertical guide lines across all 3 rows
-    dashed_line(d, bx(1280), ruler_y + 8, bx(1280), 396, color=BLUE_BD, width=1.3, dash=5, gap=4)
-    dashed_line(d, bx(1500), ruler_y + 8, bx(1500), 396, color=RED, width=1.8, dash=6, gap=4)
-    draw_pill(d, bx(1500), 410, "이더넷 MTU 한계 (1500 B)", kr(9.5, "Bold"), fill=RED_BG, outline=RED_BD, text_color=RED, px=8, py=3)
-    draw_pill(d, bx(1280), 410, "IPv6 최소 MTU (1280 B)", kr(9.2, "Medium"), fill=BLUE_BG, outline=BLUE_BD, text_color=BLUE_DARK, px=7, py=3)
+    dashed_line(d, bx(1280), ruler_y + 8, bx(1280), 382, color=BLUE_BD, width=1.3, dash=5, gap=4)
+    dashed_line(d, bx(1500), ruler_y + 8, bx(1500), 382, color=RED, width=1.8, dash=6, gap=4)
+    draw_pill(d, bx(1500), 396, "Ethernet MTU 1500 B", mono(9.3, "Bold"), fill=RED_BG, outline=RED_BD, text_color=RED, px=8, py=3)
+    draw_pill(d, bx(1280), 396, "IPv6 Min 1280 B", mono(9.0, "SemiBold"), fill=BLUE_BG, outline=BLUE_BD, text_color=BLUE_DARK, px=7, py=3)
 
     def draw_segment(x_b0: float, x_b1: float, y: float, h: float,
                      title: str, sub: str, fill, outline, tc,
-                     hatch: bool = False, sub_mono: bool = False) -> None:
+                     hatch: bool = False) -> None:
         x0, x1 = bx(x_b0), bx(x_b1)
         d.rounded_rectangle((sc(x0 + 1.5), sc(y), sc(x1 - 1.5), sc(y + h)),
                             radius=sc(7), fill=fill, outline=outline, width=max(1, sc(1.5)))
         if hatch:
-            step = 10
-            for hx in range(int(x0) - int(h), int(x1) + int(h), step):
+            for hx in range(int(x0) - int(h), int(x1) + int(h), 10):
                 p1x = max(x0 + 4, hx)
                 p1y = y + h - (p1x - hx)
                 p2x = min(x1 - 4, hx + h)
@@ -603,153 +572,123 @@ def render_encapsulation_mtu() -> None:
                 if p1x < p2x and y + 3 <= p2y <= y + h - 3 and y + 3 <= p1y <= y + h - 3:
                     d.line((sc(p1x), sc(p1y), sc(p2x), sc(p2y)),
                            fill=(248, 113, 113, 150), width=max(1, sc(1.6)))
-
         cx = (x0 + x1) / 2
         if sub:
-            draw_centered_text(d, cx, y + h * 0.36, title, kr(11.0, "Bold"), tc)
-            sub_font = mono(9.5, "SemiBold") if sub_mono else kr(9.8, "Regular")
-            draw_centered_text(d, cx, y + h * 0.70, sub, sub_font, INK_SUB)
-        else:
-            draw_centered_text(d, cx, y + h / 2, title, kr(10.5, "Bold"), tc)
+            draw_centered_text(d, cx, y + h * 0.36, title, mono(11.0, "Bold"), tc)
+            draw_centered_text(d, cx, y + h * 0.70, sub, mono(9.5, "Regular"), INK_SUB)
+        elif title:
+            draw_centered_text(d, cx, y + h / 2, title, mono(10.5, "Bold"), tc)
 
-    # Row labels (left column)
     rows = [
-        (104, "일반 이더넷", "MTU 1500 B"),
-        (216, "tun0 = 1500 B", "캡슐화 후 초과"),
-        (314, "tun0 = 1280 B", "보수적 터널 설정"),
+        (98,  "Ethernet",      "MTU 1500 B", INK_MUTED),
+        (206, "tun0 = 1500 B", "Overflow",   RED),
+        (300, "tun0 = 1280 B", "Safe",       TEAL_DARK),
     ]
-    for ry, t1, t2 in rows:
-        d.text((sc(56), sc(ry + 21)), t1, font=kr(12.5, "Bold"), fill=INK, anchor="lm")
-        col = RED if "초과" in t2 else (BLUE_DARK if "1280" in t1 else INK_MUTED)
-        d.text((sc(56), sc(ry + 43)), t2, font=kr(10.0, "Medium"), fill=col, anchor="lm")
+    for ry, t1, t2, col in rows:
+        d.text((sc(56), sc(ry + 20)), t1, font=mono(12.2, "Bold"), fill=INK, anchor="lm")
+        d.text((sc(56), sc(ry + 42)), t2, font=mono(10.0, "SemiBold"), fill=col, anchor="lm")
 
-    H_BAR = 62.0
+    H_BAR = 60.0
 
-    # Row 1: Standard Ethernet (0..1500 B)
-    draw_segment(0, 120, 104, H_BAR, "IP", "20 B", BLUE_BG, BLUE_BD, BLUE_DARK, sub_mono=True)
-    draw_segment(120, 240, 104, H_BAR, "TCP", "20 B", TEAL_BG, TEAL_BD, TEAL_DARK, sub_mono=True)
-    draw_segment(240, 1500, 104, H_BAR, "애플리케이션 페이로드 (최대 1460 B)", "1500 B 한계 안에 딱 맞음", SLATE_BG, SLATE_BD, INK)
+    draw_segment(0, 120, 98, H_BAR, "IP", "20 B", BLUE_BG, BLUE_BD, BLUE_DARK)
+    draw_segment(120, 240, 98, H_BAR, "TCP", "20 B", TEAL_BG, TEAL_BD, TEAL_DARK)
+    draw_segment(240, 1500, 98, H_BAR, "Payload", "1460 B", SLATE_BG, SLATE_BD, INK)
 
-    # Row 2: tun0 = 1500 B -> encapsulated spills past 1500 B to 1580 B!
-    draw_segment(0, 220, 216, H_BAR, "Outer IP / UDP / VPN", "60~80 B 오버헤드", INDIGO_BG, INDIGO_BD, INDIGO)
-    draw_segment(220, 1500, 216, H_BAR, "암호화된 원본 IP 패킷 (1500 B 기준)", "바깥 헤더를 더하면 1500 B를 넘김", BLUE_BG, BLUE_BD, BLUE_DARK)
-    draw_segment(1500, 1580, 216, H_BAR, "", "", RED_BG, RED, RED, hatch=True)
-    draw_pill(d, bx(1500) - 28, 192, "+60~80 B 초과 (단편화 또는 드롭)", kr(9.5, "Bold"),
-              fill=RED_BG, outline=RED_BD, text_color=RED, px=9, py=3.5)
+    draw_segment(0, 220, 206, H_BAR, "Outer + VPN", "60~80 B", INDIGO_BG, INDIGO_BD, INDIGO)
+    draw_segment(220, 1500, 206, H_BAR, "Encrypted Inner IP", "1500 B", BLUE_BG, BLUE_BD, BLUE_DARK)
+    draw_segment(1500, 1580, 206, H_BAR, "", "", RED_BG, RED, RED, hatch=True)
+    draw_pill(d, bx(1500) - 8, 184, "+60~80 B", mono(9.5, "Bold"),
+              fill=RED_BG, outline=RED_BD, text_color=RED, px=8, py=3)
 
-    # Row 3: tun0 = 1280 B -> total 1360 B (cleanly inside 1500 B, leaving 140 B headroom)
-    draw_segment(0, 220, 314, H_BAR, "Outer IP / UDP / VPN", "최대 약 80 B", INDIGO_BG, INDIGO_BD, INDIGO)
-    draw_segment(220, 1360, 314, H_BAR, "암호화된 원본 IP 패킷 (최대 1280 B)", "전체 약 1360 B로 1500 B 이하 유지", TEAL_BG, TEAL_BD, TEAL_DARK)
+    draw_segment(0, 220, 300, H_BAR, "Outer + VPN", "~80 B", INDIGO_BG, INDIGO_BD, INDIGO)
+    draw_segment(220, 1360, 300, H_BAR, "Encrypted Inner IP", "1280 B", TEAL_BG, TEAL_BD, TEAL_DARK)
 
-    # Headroom block between 1360 B and 1500 B
     x_a, x_b = bx(1366), bx(1494)
-    ym = 314 + H_BAR / 2
-    d.rounded_rectangle((sc(x_a), sc(314), sc(x_b), sc(314 + H_BAR)),
+    ym = 300 + H_BAR / 2
+    d.rounded_rectangle((sc(x_a), sc(300), sc(x_b), sc(300 + H_BAR)),
                         radius=sc(7), fill=SLATE_BG, outline=SLATE_BD, width=max(1, sc(1.2)))
-    draw_centered_text(d, (x_a + x_b) / 2, ym - 9, "여유", kr(10.0, "Bold"), TEAL_DARK)
-    draw_centered_text(d, (x_a + x_b) / 2, ym + 11, "~140 B", mono(9.5, "SemiBold"), INK_SUB)
+    draw_centered_text(d, (x_a + x_b) / 2, ym, "~140 B", mono(10.0, "Bold"), TEAL_DARK)
 
     save_retina(img, OUT / "vpn-encapsulation-mtu.png", W, H)
 
 
 # ==============================================================================
-# DIAGRAM 4: VPN (OS-level L3 Tunnel) vs Proxy (App-level L4/L7 Intermediary)
+# DIAGRAM 4: VPN (L3) vs Proxy (L4/L7) - Minimal visual labels only
 # ==============================================================================
 def render_vpn_vs_proxy() -> None:
-    W, H = 1280, 450
+    W, H = 1280, 410
     img = new_canvas(W, H)
 
-    shadow_box(img, 28, 28, 596, 394, r=16, fill=WHITE, outline=CARD_BD, width=1.4, shadow_alpha=15)
-    shadow_box(img, 656, 28, 596, 394, r=16, fill=WHITE, outline=CARD_BD, width=1.4, shadow_alpha=15)
+    shadow_box(img, 28, 24, 596, 362, r=16, fill=WHITE, outline=CARD_BD, width=1.4, shadow_alpha=15)
+    shadow_box(img, 656, 24, 596, 362, r=16, fill=WHITE, outline=CARD_BD, width=1.4, shadow_alpha=15)
     d = ImageDraw.Draw(img)
 
-    # --- Left Panel: VPN (OS L3) ---
-    draw_pill(d, 82, 62, "VPN", mono(12.0, "Bold"), fill=BLUE_BG, outline=BLUE_BD, text_color=BLUE_DARK, px=12, py=5, r=8)
-    d.text((sc(126), sc(62)), "OS 커널 라우팅 단위 (L3 암호화 터널)", font=kr(12.0, "Medium"), fill=INK_SUB, anchor="lm")
+    # --- Left Panel: VPN ---
+    draw_pill(d, 82, 58, "VPN", mono(12.0, "Bold"), fill=BLUE_BG, outline=BLUE_BD, text_color=BLUE_DARK, px=12, py=5, r=8)
+    draw_pill(d, 558, 58, "L3 / OS", mono(10.0, "SemiBold"), fill=SLATE_BG, outline=SLATE_BD, text_color=INK_MUTED, px=8, py=3.5)
 
-    # 3 stacked app cards
-    app_y = [118, 200, 282]
-    app_labels = ["브라우저", "터미널 / CLI", "DB 클라이언트"]
-    for ay, lbl in zip(app_y, app_labels):
+    app_y = [110, 192, 274]
+    app_labels = ["Browser", "CLI / SSH", "DB Client"]
+    for ay in app_y:
         shadow_box(img, 54, ay, 114, 54, r=10, fill=WHITE, outline=CARD_BD, width=1.2, shadow_alpha=8)
     d = ImageDraw.Draw(img)
     for ay, lbl in zip(app_y, app_labels):
-        draw_centered_text(d, 111, ay + 27, lbl, kr(11.0, "Bold"), INK)
+        draw_centered_text(d, 111, ay + 27, lbl, mono(10.8, "Bold"), INK)
 
-    # Shared OS tun0 collector bar
-    shadow_box(img, 204, 114, 78, 226, r=12, fill=TEAL_BG, outline=TEAL_BD, width=1.4, shadow_alpha=10)
+    shadow_box(img, 204, 106, 78, 226, r=12, fill=TEAL_BG, outline=TEAL_BD, width=1.4, shadow_alpha=10)
     d = ImageDraw.Draw(img)
-    draw_centered_text(d, 243, 186, "OS", kr(11.5, "Bold"), TEAL_DARK)
-    draw_pill(d, 243, 224, "tun0", mono(11.0, "Bold"), fill=WHITE, outline=TEAL_BD, text_color=TEAL_DARK, px=8, py=3.5)
-    draw_centered_text(d, 243, 268, "전체 수집", kr(9.8, "Medium"), INK_SUB)
+    draw_centered_text(d, 243, 184, "OS", mono(12.0, "Bold"), TEAL_DARK)
+    draw_pill(d, 243, 220, "tun0", mono(11.0, "Bold"), fill=WHITE, outline=TEAL_BD, text_color=TEAL_DARK, px=8, py=3.5)
 
     for ay in app_y:
         draw_arrow(d, (168, ay + 27), (204, ay + 27), color=TEAL, width=1.8)
 
-    # VPN Gateway & Target Server
-    shadow_box(img, 368, 166, 116, 122, r=12, fill=BLUE_BG, outline=BLUE_BD, width=1.5, shadow_alpha=10)
-    shadow_box(img, 518, 178, 84, 98, r=12, fill=SLATE_BG, outline=SLATE_BD, width=1.3, shadow_alpha=8)
+    shadow_box(img, 368, 158, 116, 122, r=12, fill=BLUE_BG, outline=BLUE_BD, width=1.5, shadow_alpha=10)
+    shadow_box(img, 518, 170, 84, 98, r=12, fill=SLATE_BG, outline=SLATE_BD, width=1.3, shadow_alpha=8)
     d = ImageDraw.Draw(img)
 
-    icon_shield(d, 426, 198, color=BLUE, size=20)
-    draw_centered_text(d, 426, 232, "VPN 게이트웨이", kr(11.0, "Bold"), BLUE_DARK)
-    draw_pill(d, 426, 260, "IP / Port", mono(9.3, "SemiBold"), fill=WHITE, outline=BLUE_BD, text_color=BLUE_DARK, px=6, py=2.5)
+    icon_shield(d, 426, 190, color=BLUE, size=20)
+    draw_centered_text(d, 426, 224, "VPN GW", mono(11.2, "Bold"), BLUE_DARK)
+    draw_pill(d, 426, 252, "IP / Port", mono(9.3, "SemiBold"), fill=WHITE, outline=BLUE_BD, text_color=BLUE_DARK, px=6, py=2.5)
 
-    icon_server(d, 560, 210, color=TEAL, size=19)
-    draw_centered_text(d, 560, 248, "목적지 서버", kr(10.8, "Bold"), INK)
+    icon_server(d, 560, 202, color=TEAL, size=19)
+    draw_centered_text(d, 560, 240, "Origin", mono(10.8, "Bold"), INK)
 
-    # Encrypted tunnel pipe between tun0 and Gateway
-    draw_arrow(d, (282, 227), (368, 227), color=BLUE, width=2.8)
-    icon_lock(d, 325, 196, color=BLUE, size=15)
-    draw_pill(d, 325, 256, "암호화 터널", kr(9.2, "Bold"), fill=BLUE_BG, outline=BLUE_BD, text_color=BLUE_DARK, px=6, py=2.5)
-    draw_arrow(d, (484, 227), (518, 227), color=INK_SUB, width=2.0)
+    draw_arrow(d, (282, 219), (368, 219), color=BLUE, width=2.8)
+    icon_lock(d, 325, 190, color=BLUE, size=15)
+    draw_arrow(d, (484, 219), (518, 219), color=INK_SUB, width=2.0)
 
-    # Subtle bottom tag
-    draw_pill(d, 326, 376, "앱별 설정 없이 단말 트래픽 전체를 암호화해 전달",
-              kr(10.0, "Medium"), fill=SLATE_BG, outline=CARD_BD, text_color=INK_SUB, px=10, py=4)
+    # --- Right Panel: Proxy ---
+    draw_pill(d, 720, 58, "Proxy", mono(12.0, "Bold"), fill=INDIGO_BG, outline=INDIGO_BD, text_color=INDIGO, px=12, py=5, r=8)
+    draw_pill(d, 1180, 58, "L4 / L7", mono(10.0, "SemiBold"), fill=SLATE_BG, outline=SLATE_BD, text_color=INK_MUTED, px=8, py=3.5)
 
-    # --- Right Panel: Proxy (L4 / L7) ---
-    draw_pill(d, 720, 62, "Proxy", mono(12.0, "Bold"), fill=INDIGO_BG, outline=INDIGO_BD, text_color=INDIGO, px=12, py=5, r=8)
-    d.text((sc(774), sc(62)), "애플리케이션 연결 중계 (L4 / L7 해석)", font=kr(12.0, "Medium"), fill=INK_SUB, anchor="lm")
-
-    # Left apps: Configured app (top) & Unconfigured app (bottom)
-    shadow_box(img, 682, 126, 132, 92, r=12, fill=INDIGO_BG, outline=INDIGO_BD, width=1.4, shadow_alpha=10)
-    shadow_box(img, 682, 268, 132, 74, r=12, fill=WHITE, outline=CARD_BD, width=1.2, shadow_alpha=8)
+    shadow_box(img, 682, 118, 132, 86, r=12, fill=INDIGO_BG, outline=INDIGO_BD, width=1.4, shadow_alpha=10)
+    shadow_box(img, 682, 260, 132, 68, r=12, fill=WHITE, outline=CARD_BD, width=1.2, shadow_alpha=8)
     d = ImageDraw.Draw(img)
 
-    draw_centered_text(d, 748, 154, "프록시 설정 앱", kr(11.3, "Bold"), INDIGO)
-    draw_centered_text(d, 748, 177, "브라우저 / curl", kr(9.8, "Regular"), INK_SUB)
-    draw_pill(d, 748, 200, "HTTP_PROXY", mono(8.8, "SemiBold"), fill=WHITE, outline=INDIGO_BD, text_color=INDIGO, px=6, py=2)
+    draw_centered_text(d, 748, 146, "Browser / curl", mono(10.2, "Bold"), INDIGO)
+    draw_pill(d, 748, 180, "HTTP_PROXY", mono(8.8, "SemiBold"), fill=WHITE, outline=INDIGO_BD, text_color=INDIGO, px=6, py=2.5)
 
-    draw_centered_text(d, 748, 294, "설정 없는 앱", kr(11.0, "Bold"), INK_SUB)
-    draw_centered_text(d, 748, 318, "프록시 미경유", kr(9.6, "Regular"), INK_MUTED)
+    draw_centered_text(d, 748, 294, "Other App", mono(10.5, "Bold"), INK_SUB)
 
-    # Proxy server card (center-right)
-    shadow_box(img, 902, 108, 162, 136, r=13, fill=WHITE, outline=INDIGO, width=1.6, shadow_alpha=12)
+    shadow_box(img, 902, 102, 162, 128, r=13, fill=WHITE, outline=INDIGO, width=1.6, shadow_alpha=12)
     d = ImageDraw.Draw(img)
-    draw_centered_text(d, 983, 132, "L7 프록시 서버", kr(11.8, "Bold"), INDIGO)
-    draw_centered_text(d, 983, 154, "요청 내용 해석 및 제어", kr(9.5, "Regular"), INK_SUB)
-    draw_pill(d, 983, 184, "GET /health  허용", kr(9.2, "Bold"), fill=TEAL_BG, outline=TEAL_BD, text_color=TEAL_DARK, px=8, py=3)
-    draw_pill(d, 983, 218, "POST /admin  차단", kr(9.2, "Bold"), fill=RED_BG, outline=RED_BD, text_color=RED, px=8, py=3)
+    draw_centered_text(d, 983, 128, "L7 Proxy", mono(12.0, "Bold"), INDIGO)
+    draw_pill(d, 983, 166, "GET /health  OK", mono(8.8, "Bold"), fill=TEAL_BG, outline=TEAL_BD, text_color=TEAL_DARK, px=7, py=3)
+    draw_pill(d, 983, 200, "POST /admin  403", mono(8.8, "Bold"), fill=RED_BG, outline=RED_BD, text_color=RED, px=7, py=3)
 
-    # Target Server card (far right)
-    shadow_box(img, 1134, 178, 92, 98, r=12, fill=SLATE_BG, outline=SLATE_BD, width=1.3, shadow_alpha=8)
+    shadow_box(img, 1134, 170, 92, 98, r=12, fill=SLATE_BG, outline=SLATE_BD, width=1.3, shadow_alpha=8)
     d = ImageDraw.Draw(img)
-    icon_server(d, 1180, 210, color=TEAL, size=19)
-    draw_centered_text(d, 1180, 248, "목적지 서버", kr(10.8, "Bold"), INK)
+    icon_server(d, 1180, 202, color=TEAL, size=19)
+    draw_centered_text(d, 1180, 240, "Origin", mono(10.8, "Bold"), INK)
 
-    # Arrows (Right)
-    draw_arrow(d, (814, 172), (902, 172), color=INDIGO, width=2.4)
-    draw_pill(d, 858, 146, "HTTP / SOCKS", mono(8.4, "SemiBold"), fill=WHITE, outline=INDIGO_BD, text_color=INDIGO, px=5, py=2)
+    draw_arrow(d, (814, 161), (902, 161), color=INDIGO, width=2.4)
+    draw_pill(d, 858, 136, "HTTP / SOCKS", mono(8.4, "SemiBold"), fill=WHITE, outline=INDIGO_BD, text_color=INDIGO, px=5, py=2)
 
-    draw_bezier_arrow(d, (1064, 184), (1100, 184), (1098, 210), (1134, 210), color=TEAL, width=2.2)
+    draw_bezier_arrow(d, (1064, 166), (1100, 166), (1098, 202), (1134, 202), color=TEAL, width=2.2)
 
-    # Bypass dashed path for unconfigured app
-    draw_bezier_arrow(d, (814, 305), (960, 316), (1080, 290), (1134, 248), color=INK_MUTED, width=2.0, dashed=True)
-    draw_pill(d, 983, 306, "직접 연결 (우회)", kr(9.3, "Medium"), fill=WHITE, outline=SLATE_BD, text_color=INK_MUTED, px=7, py=2.5)
-
-    draw_pill(d, 954, 376, "요청 경로와 쿼리까지 제어, 구간 암호화는 별도 TLS 필요",
-              kr(10.0, "Medium"), fill=SLATE_BG, outline=CARD_BD, text_color=INK_SUB, px=10, py=4)
+    draw_bezier_arrow(d, (814, 294), (960, 304), (1080, 280), (1134, 240), color=INK_MUTED, width=2.0, dashed=True)
+    draw_pill(d, 983, 294, "Direct", mono(9.5, "SemiBold"), fill=WHITE, outline=SLATE_BD, text_color=INK_MUTED, px=8, py=2.5)
 
     save_retina(img, OUT / "vpn-vs-proxy.png", W, H)
 
