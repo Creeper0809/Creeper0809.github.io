@@ -8,7 +8,7 @@ categories: ["알고리즘"]
 tags: ["수학", "선형대수학"]
 ---
 
-[상위 페이지 · Math](/study/algorithms/math/)
+[카테고리](/categories/)
 
 ## 기본 대상
 

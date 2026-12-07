@@ -13,7 +13,7 @@ tags: ["알고리즘 대회", "AtCoder", "AtCoder Regular Contest 218", "문제 
 <div class="notice--info" markdown="1">
 **먼저 읽으면 좋은 글**
 
-- [Game Theory](/study/algorithms/game-theory/): 승리 상태와 패배 상태, 님 게임의 기본 원리
+- [스프라그–그런디](/study/algorithms/game-theory/seupeurageu-geureondi/): 그런디 수와 XOR를 이용한 불편 게임의 상태 판정
 - [Sorting](/study/algorithms/sorting/): 정렬 알고리즘의 시간 복잡도와 비교 기반 정렬 활용
 </div>
 

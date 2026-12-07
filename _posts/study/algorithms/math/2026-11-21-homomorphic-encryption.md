@@ -6,7 +6,7 @@ categories: ["알고리즘"]
 tags: ["수학", "암호학", "Homomorphic Encryption"]
 ---
 
-[상위 페이지 · Math](/study/algorithms/math/)
+[카테고리](/categories/)
 
 동형 암호는 데이터를 암호화한 상태로 계산할 수 있게 해 준다. 암호문에 대응하는 연산을 하고 그 결과를 복호화하면, 원래 데이터에 원하는 연산을 한 결과를 얻는다.
 

@@ -8,7 +8,7 @@ categories: ["알고리즘"]
 tags: ["수학", "미적분학", "볼차노-바이어슈트라스 정리"]
 ---
 
-[상위 페이지 · Math](/study/algorithms/math/)
+[카테고리](/categories/)
 
 <div class="notice--info" markdown="1">
 **먼저 읽으면 좋은 글**

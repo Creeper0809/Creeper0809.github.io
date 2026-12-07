@@ -8,7 +8,7 @@ categories: ["알고리즘"]
 tags: ["수학", "집합론"]
 ---
 
-[상위 페이지 · 집합론](/study/algorithms/math/jibhabron/)
+[카테고리](/categories/)
 
 <div class="notice--info" markdown="1">
 **먼저 읽으면 좋은 글**

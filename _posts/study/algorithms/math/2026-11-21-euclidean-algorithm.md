@@ -8,7 +8,7 @@ categories: ["알고리즘"]
 tags: ["수학", "유클리드 알고리즘", "정수론"]
 ---
 
-[상위 페이지 · Math](/study/algorithms/math/)
+[카테고리](/categories/)
 
 ## 선행지식
 

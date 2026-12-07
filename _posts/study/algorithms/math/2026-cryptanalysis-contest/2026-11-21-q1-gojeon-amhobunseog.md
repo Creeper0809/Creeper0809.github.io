@@ -8,7 +8,7 @@ categories: ["알고리즘"]
 tags: ["수학", "암호학"]
 ---
 
-[상위 페이지 · Math](/study/algorithms/math/)
+[카테고리](/categories/)
 
 ## **1. 시저 암호와 비제네르 암호의 원리 및 차이**
 

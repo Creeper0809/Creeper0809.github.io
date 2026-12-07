@@ -12,7 +12,7 @@ tags: ["알고리즘 대회", "ICPC", "ICPC NERC 2025-2026", "문제 풀이", "�
 **먼저 읽으면 좋은 글**
 
 - [Greedy](/study/algorithms/greedy/): 매 단계의 지역 최선 선택이 전역 최선이 되는 조건과 증명
-- [Game Theory](/study/algorithms/game-theory/): 승리 상태와 패배 상태, 님 게임의 기본 원리
+- [스프라그–그런디](/study/algorithms/game-theory/seupeurageu-geureondi/): 그런디 수와 XOR를 이용한 불편 게임의 상태 판정
 </div>
 
 ![image.png](/assets/images/study/algorithms/image-150-b2bf1da6.png)

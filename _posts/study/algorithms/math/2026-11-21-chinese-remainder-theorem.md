@@ -8,7 +8,7 @@ categories: ["알고리즘"]
 tags: ["수학", "중국인의 나머지 정리", "정수론"]
 ---
 
-[상위 페이지 · Math](/study/algorithms/math/)
+[카테고리](/categories/)
 
 <div class="notice--info" markdown="1">
 **먼저 읽으면 좋은 글**

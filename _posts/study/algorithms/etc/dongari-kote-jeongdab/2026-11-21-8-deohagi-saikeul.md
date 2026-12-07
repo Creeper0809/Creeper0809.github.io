@@ -7,7 +7,7 @@ algorithm_entry: solution
 tags: ["코딩 테스트", "문제 풀이", "구현", "반복 시뮬레이션"]
 ---
 
-[상위 페이지 · Etc](/study/algorithms/etc/)
+[알고리즘 풀이](/tags/)
 
 <div class="notice--info" markdown="1">
 **먼저 읽으면 좋은 글**

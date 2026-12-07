@@ -2,6 +2,7 @@
 title: "알고리즘 풀이"
 permalink: /tags/
 redirect_from:
+  - /study/algorithms/etc/sql/
   - /study/algorithms/search/diamond/
   - /study/algorithms/search/gold/
   - /study/algorithms/search/platinum/

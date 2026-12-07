@@ -6,13 +6,12 @@ algorithm_entry: solution
 tags: ["코딩 테스트", "문제 풀이", "수학", "일차식 변형"]
 ---
 
-[상위 페이지 · Etc](/study/algorithms/etc/)
+[알고리즘 풀이](/tags/)
 
 ![image.png](/assets/images/study/algorithms/image-493-b09b859e.png)
 
 ## 문제 태그
 
-- [Math](/study/algorithms/math/)
 - 일차식 변형
 
 ## 예시 워크스루
@@ -70,6 +69,3 @@ print(b*2-a)
 - 공간복잡도: O(1)
 - 코너 케이스: 음수 입력도 식 자체가 그대로 성립한다.
 
-## 참고 개념정리
-
-- [Math](/study/algorithms/math/)

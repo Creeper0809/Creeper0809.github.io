@@ -7,7 +7,7 @@ categories: ["알고리즘"]
 tags: ["수학", "기하학", "CCW(Counter Clock Wise)"]
 ---
 
-[상위 페이지 · Math](/study/algorithms/math/)
+[카테고리](/categories/)
 
 ![Untitled.png](/assets/images/study/algorithms/untitled-42-818929c8.png)
 

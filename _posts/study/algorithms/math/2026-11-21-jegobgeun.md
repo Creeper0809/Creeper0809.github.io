@@ -8,7 +8,7 @@ categories: ["알고리즘"]
 tags: ["수학", "제곱근"]
 ---
 
-[상위 페이지 · Math](/study/algorithms/math/)
+[카테고리](/categories/)
 
 ## 제곱이란 무엇인가?
 

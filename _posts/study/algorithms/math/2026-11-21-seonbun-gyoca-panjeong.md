@@ -7,7 +7,7 @@ categories: ["알고리즘"]
 tags: ["수학", "기하학", "선분 교차 판정"]
 ---
 
-[상위 페이지 · Math](/study/algorithms/math/)
+[카테고리](/categories/)
 
 <div class="notice--info" markdown="1">
 **먼저 읽으면 좋은 글**

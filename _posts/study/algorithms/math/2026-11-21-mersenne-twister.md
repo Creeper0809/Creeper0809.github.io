@@ -8,7 +8,7 @@ categories: ["알고리즘"]
 tags: ["수학", "난수 생성", "Mersenne Twister"]
 ---
 
-[상위 페이지 · Math](/study/algorithms/math/)
+[카테고리](/categories/)
 
 ### 배경지식
 
