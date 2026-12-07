@@ -5,4 +5,4 @@ categories: ["알고리즘"]
 tags: ["동적 계획법", "Aliens Trick"]
 ---
 
-[상위 페이지 · 알고리즘](/study/algorithms/)
+[카테고리](/categories/)

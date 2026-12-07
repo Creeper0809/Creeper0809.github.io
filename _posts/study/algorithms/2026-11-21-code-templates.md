@@ -6,7 +6,7 @@ categories: ["알고리즘"]
 tags: ["코드 템플릿"]
 ---
 
-[상위 페이지 · 알고리즘](/study/algorithms/)
+[카테고리](/categories/)
 
 ## 자료구조
 
