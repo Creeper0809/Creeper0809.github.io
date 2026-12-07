@@ -2,9 +2,9 @@
 title: "IP 주소와 서브넷, CIDR, 라우팅 테이블이 동작하는 원리"
 date: 2026-12-07 00:00:00 +0900
 permalink: /network/ip-subnet-cidr-routing/
-excerpt: "IPv4 32비트 구조, CIDR 표기법, 비트 AND 서브넷 판별, 사설 IP와 특수 대역, Longest Prefix Match 라우팅 규칙, IPv6 핵심 차이까지 한 번에 정리한다."
+excerpt: "IPv4 32비트 구조, CIDR 표기법, 비트 AND 서브넷 판별, IP와 MAC 주소 및 ARP의 역할, 사설 IP 대역, Longest Prefix Match, IPv6 핵심 차이를 정리한다."
 categories: ["네트워크"]
-tags: ["IP", "서브넷", "CIDR", "라우팅", "IPv4", "IPv6", "네트워크"]
+tags: ["IP", "MAC", "ARP", "서브넷", "CIDR", "라우팅", "IPv4", "IPv6", "네트워크"]
 toc: true
 ---
 
@@ -62,7 +62,33 @@ IPv4 주소는 32비트 정수다. 사람이 읽기 편하게 8비트(1옥텟)�
 - 목적지가 `192.168.10.80`이면 `255.255.255.0`과 AND 연산한 결과가 `192.168.10.0`이다. 내 네트워크 ID(`192.168.10.0`)와 같으므로 같은 LAN에 있다고 판단한다. 이때는 ARP로 `192.168.10.80`의 MAC 주소를 알아내 L2 스위치를 통해 직접 보낸다.
 - 목적지가 `198.51.100.20`이면 AND 연산 결과가 `198.51.100.0`이다. 내 네트워크와 다르므로 직접 도달할 수 없다. 이때 운영체제는 IP 헤더의 목적지 IP는 `198.51.100.20`으로 그대로 둔 채 L2 프레임의 목적지 MAC만 기본 게이트웨이(`192.168.10.1`)의 MAC으로 적어 라우터에 넘긴다. 스위치와 라우터, 기본 게이트웨이가 이 과정에서 각각 어떤 역할을 맡는지는 [허브, 스위치, 라우터, 게이트웨이의 차이](/network/hub-switch-router-gateway/) 글에 정리해 두었다.
 
-## 3. 공인 IP, 사설 IP, 특수 목적 대역
+## 3. IP 주소와 MAC 주소는 왜 둘 다 필요한가
+
+앞의 서브넷 판별 과정에서 목적지 IP를 확인한 뒤 다시 MAC 주소를 조회하는 흐름이 나왔다. IP 주소가 있는데 굳이 MAC 주소를 따로 쓰는 이유는 두 주소가 맡은 역할과 계층이 다르기 때문이다.
+
+**MAC(Media Access Control) 주소**는 물리 랜카드나 가상 인터페이스(컨테이너 `veth`, VM NIC)에 부여되는 48비트(6바이트) L2 식별자다. 보통 `AA:BB:CC:11:22:33`처럼 16진수 여섯 쌍으로 적는다. 앞 24비트는 제조사 식별자(OUI)이고 뒤 24비트는 기기 고유 번호다.
+
+MAC 주소는 계층 구조가 없는 평면적인 식별자라 전 세계 라우터가 이를 대역별로 묶어 경로를 압축할 수 없다. 반대로 IP 주소는 네트워크부와 호스트부로 나뉘어 전 세계 라우팅 경로를 짧게 요약할 수 있고 노트북을 카페 와이파이로 옮기면 새 네트워크에 맞춰 바뀐다. 반면 같은 LAN 안의 L2 스위치는 IP 헤더를 열어 보지 않고 MAC 주소만 보고 프레임을 전달한다. 그래서 **최종 목적지를 끝까지 가리키는 IP**와 **바로 다음 홉까지 프레임을 옮기는 MAC**을 나눠 쓴다.
+
+| 비교 항목 | IP 주소 (L3) | MAC 주소 (L2) |
+| --- | --- | --- |
+| 길이와 표기 | IPv4 32비트(10진수 4옥텟), IPv6 128비트 | 48비트(16진수 6바이트, 예: `AA:BB:CC:11:22:33`) |
+| 주소 구조 | 계층적 (네트워크 프리픽스 + 호스트 ID) | 평면적 (제조사 OUI + 인터페이스 고유 번호) |
+| 네트워크 이동 시 | 접속한 서브넷에 맞춰 변경됨 | 인터페이스에 고정됨 (가상 NIC나 스푸핑 제외) |
+| 라우터 통과 시 | 출발지, 목적지 IP 유지 (NAT 제외) | 링크를 건널 때마다 새 L2 MAC으로 재작성 |
+| 주 역할 | 서로 다른 네트워크를 넘어 최종 목적지 지정 | 같은 LAN 안에서 바로 다음 장비로 프레임 전달 |
+
+### IP를 MAC으로 바꾸는 다리: ARP
+
+송신 PC가 다음 홉의 IP(같은 서브넷이면 목적지 IP, 다른 네트워크면 기본 게이트웨이 IP)는 알고 있지만 MAC 주소를 모를 때 **ARP(Address Resolution Protocol)**가 동작한다.
+
+1. 송신 PC가 같은 LAN 전체(`FF:FF:FF:FF:FF:FF`)에 "이 IP를 가진 장비는 MAC 주소를 알려 달라"는 **ARP Request**를 브로드캐스트한다.
+2. 해당 IP를 가진 장비가 자신의 MAC 주소를 담은 **ARP Reply**를 송신 PC에게 유니캐스트로 돌려준다.
+3. 송신 PC는 얻은 `IP <-> MAC` 매핑을 운영체제의 **ARP 캐시**에 일정 시간 저장해 두고 다음 패킷부터는 브로드캐스트 없이 바로 프레임을 만든다.
+
+IPv6에서는 ARP 대신 ICMPv6 기반의 **NDP(Neighbor Discovery Protocol)**가 같은 역할을 맡는다.
+
+## 4. 공인 IP, 사설 IP, 특수 목적 대역
 
 IPv4 주소 공간은 약 43억 개로 한정되어 있어 전 세계 모든 장비에 고유한 공인 IP를 하나씩 나눠 줄 수 없다. 그래서 인터넷 라우터가 외부로 전달하지 않고 각 조직 내부에서 자유롭게 재사용할 수 있도록 예약한 대역이 **사설 IP(Private IP)**다.
 
@@ -79,7 +105,7 @@ IPv4 주소 공간은 약 43억 개로 한정되어 있어 전 세계 모든 장
 
 사설 IP는 공용 인터넷에서 라우팅되지 않는다. 사설 IP를 가진 내부 PC가 외부 서버와 통신하려면 경계의 공유기나 게이트웨이가 출발지 IP를 공인 IP로 바꿔 주는 **NAT(SNAT)**을 거쳐야 한다. CGNAT 대역(`100.64.0.0/10`)은 통신사가 가입자에게 공인 IP 대신 나눠 주는 공유 대역이지만 사내 `RFC 1918` 대역과 겹치지 않는다는 장점 때문에 오버레이 VPN의 가상 IP 풀로도 자주 쓰인다.
 
-## 4. 라우팅 테이블과 Longest Prefix Match
+## 5. 라우팅 테이블과 Longest Prefix Match
 
 서버나 라우터에 네트워크 인터페이스가 여러 개(`eth0`, `eth1`, `eth2`) 붙어 있으면 라우팅 테이블에도 여러 대역이 동시에 올라온다. 이때 목적지 IP 하나가 여러 규칙에 동시에 걸릴 수 있다.
 
@@ -111,7 +137,7 @@ ip route show
 ip route get 10.10.20.5
 ```
 
-## 5. IPv6는 IPv4와 무엇이 다른가
+## 6. IPv6는 IPv4와 무엇이 다른가
 
 IPv4 주소 고갈을 근본적으로 풀기 위해 만든 표준이 IPv6다. 주소 길이가 32비트에서 **128비트**로 늘어났다. 16비트씩 8개 그룹을 16진수와 콜론(`:`)으로 표기하며, 연속된 `0` 블록은 `::`로 한 번만 줄여 쓸 수 있다.
 
@@ -128,6 +154,7 @@ IPv4 주소 고갈을 근본적으로 풀기 위해 만든 표준이 IPv6다. �
 ## 참고 자료
 
 - [RFC 791 - Internet Protocol (IPv4)](https://www.rfc-editor.org/rfc/rfc791.html)
+- [RFC 826 - An Ethernet Address Resolution Protocol (ARP)](https://www.rfc-editor.org/rfc/rfc826.html)
 - [RFC 4632 - Classless Inter-domain Routing (CIDR)](https://www.rfc-editor.org/rfc/rfc4632.html)
 - [RFC 1918 - Address Allocation for Private Internets](https://www.rfc-editor.org/rfc/rfc1918.html)
 - [RFC 3021 - Using 31-Bit Prefixes on IPv4 Point-to-Point Links](https://www.rfc-editor.org/rfc/rfc3021.html)
@@ -135,3 +162,4 @@ IPv4 주소 고갈을 근본적으로 풀기 위해 만든 표준이 IPv6다. �
 - [RFC 6598 - IANA-Reserved IPv4 Prefix for Shared Address Space (CGNAT)](https://www.rfc-editor.org/rfc/rfc6598.html)
 - [RFC 6890 - Special-Purpose IP Address Registries](https://www.rfc-editor.org/rfc/rfc6890.html)
 - [RFC 4291 - IP Version 6 Addressing Architecture](https://www.rfc-editor.org/rfc/rfc4291.html)
+- [RFC 4861 - Neighbor Discovery for IP version 6 (IPv6)](https://datatracker.ietf.org/doc/html/rfc4861)
