@@ -8,6 +8,12 @@ tags: ["탐색", "프로그래머스", "프로그래머스 레벨 2", "문제 �
 
 [알고리즘 풀이](/tags/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Union-Find](/study/algorithms/graph/union-find/): 서로소 집합의 합치기와 대표 원소 찾기를 거의 상수 시간에 처리
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-469-ee016916.png)
 
 ## 문제 태그

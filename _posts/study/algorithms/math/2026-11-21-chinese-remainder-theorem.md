@@ -10,6 +10,13 @@ tags: ["수학", "중국인의 나머지 정리", "정수론"]
 
 [상위 페이지 · Math](/study/algorithms/math/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [모듈러 연산](/study/algorithms/math/modyulreo-yeonsan/): 합동식과 나머지 연산의 기본 성질
+- [Euclidean Algorithm](/study/algorithms/math/euclidean-algorithm/): 최대공약수 계산과 확장 유클리드 호제법 기초
+</div>
+
 ### 배경지식
 
 - [모듈러 연산](/study/algorithms/math/modyulreo-yeonsan/)

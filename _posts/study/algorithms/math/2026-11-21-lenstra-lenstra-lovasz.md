@@ -10,6 +10,13 @@ tags: ["수학", "암호학", "선형대수학", "Lenstra-Lenstra-Lovász"]
 
 [상위 페이지 · Math](/study/algorithms/math/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [벡터 공간과 선형 변환](/study/algorithms/math/haengryeol/begteo-gonggangwa-seonhyeong-byeonhwan/): 기저, 차원, 랭크와 선형 변환의 행렬 표현
+- [내적 공간과 직교성](/study/algorithms/math/haengryeol/naejeog-gonggangwa-jiggyoseong/): 내적, 노름, 직교 투영과 그람 슈미트 과정
+</div>
+
 ### 배경 지식
 
 - [Shortest Vector Problem](/study/algorithms/math/shortest-vector-problem/)

@@ -10,6 +10,13 @@ tags: ["수학", "선형대수학"]
 
 [상위 페이지 · Math](/study/algorithms/math/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [고유값과 행렬 분해](/study/algorithms/math/haengryeol/goyugabsgwa-haengryeol-bunhae/): 고유값, 고유벡터, 대각화와 특이값 분해(SVD)
+- [선형 시스템과 최소제곱](/study/algorithms/math/haengryeol/seonhyeong-siseutemgwa-coesojegob/): 가우스 소거법과 과결정 선형 시스템의 최소제곱 해
+</div>
+
 ## 수치적 안정성이 필요한 이유
 
 컴퓨터는 실수를 유한한 비트로 표현하므로 반올림 오차가 발생한다. 수학적으로 같은 식도 계산 순서와 알고리즘에 따라 오차가 크게 달라질 수 있다.

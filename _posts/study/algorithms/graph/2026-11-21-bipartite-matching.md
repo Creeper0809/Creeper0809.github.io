@@ -10,6 +10,13 @@ tags: ["그래프", "이분 매칭"]
 
 [상위 페이지 · Graph](/study/algorithms/graph/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Graph](/study/algorithms/graph/): 정점과 간선 표현, DFS와 BFS 탐색 기초
+- [Maximum Flow](/study/algorithms/graph/maximum-flow/): 유량 네트워크에서 소스에서 싱크로 보낼 수 있는 최대 유량 계산
+</div>
+
 ## 선행 지식
 
 - DFS

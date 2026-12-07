@@ -10,6 +10,13 @@ tags: ["알고리즘 대회", "AtCoder", "AtCoder Regular Contest 218", "문제 
 
 [상위 페이지 · AtCoder Regular Contest 218](/study/algorithms/competitive-programming/atcoder-regular-contest-218/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Game Theory](/study/algorithms/game-theory/): 승리 상태와 패배 상태, 님 게임의 기본 원리
+- [Sorting](/study/algorithms/sorting/): 정렬 알고리즘의 시간 복잡도와 비교 기반 정렬 활용
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-215-278c8245.png)
 
 ## 문제 태그

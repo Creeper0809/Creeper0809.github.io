@@ -9,6 +9,12 @@ tags: ["알고리즘 대회", "AtCoder", "AtCoder Beginner Contest 436", "문제
 
 [상위 페이지 · AtCoder Beginner Contest 436](/study/algorithms/competitive-programming/atcoder-beginner-contest-436/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [이항계수 구하기 STEP by STEP](/study/algorithms/math/ihanggyesu-guhagi-step-by-step/): 모듈러 역원과 전처리를 이용한 조합 계산
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-178-c1f948c1.png)
 
 ![image.png](/assets/images/study/algorithms/image-179-889611c4.png)

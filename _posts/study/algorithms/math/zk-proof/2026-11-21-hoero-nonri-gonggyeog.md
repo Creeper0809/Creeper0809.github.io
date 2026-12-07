@@ -10,6 +10,12 @@ tags: ["수학", "영지식 증명", "암호학"]
 
 [상위 페이지 · ZK Proof](/study/algorithms/math/zk-proof/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [ZK Proof](/study/algorithms/math/zk-proof/): 영지식 증명의 기본 개념과 산술 회로 모델
+</div>
+
 회로 논리 공격은 영지식 증명 시스템에서 회로 설계의 논리적 결함을 악용하는 공격 기법이다.
 
 ## Under-constrained Circuits

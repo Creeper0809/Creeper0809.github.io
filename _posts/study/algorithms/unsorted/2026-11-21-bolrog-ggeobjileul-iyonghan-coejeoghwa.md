@@ -12,6 +12,13 @@ excerpt: "나무 자르기의 그래프로 DP 후보를 직선으로 바꾸는 �
 
 [카테고리](/categories/) · [13263. 나무 자르기](/study/algorithms/dynamic-programming/platinum/boj-13263/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Dynamic Programming](/study/algorithms/dynamic-programming/): 부분 문제의 결과를 저장해 중복 계산을 줄이는 설계 원리
+- [Binary Search](/study/algorithms/search/binary-search/): 단조성을 이용해 탐색 범위를 절반씩 줄이는 이분 탐색
+</div>
+
 이전 상태를 모두 비교하는 DP에서 후보 하나의 비용이 직선으로 표현될 때가 있다. 후보를 직선으로 그려 보면 어떤 구간에서 어느 후보가 유리한지 보인다. **볼록 껍질 최적화(Convex Hull Trick, CHT)**는 이 직선들 중 최솟값이나 최댓값에 기여하는 것만 남겨 질의를 처리하는 방법이다.
 
 여기서는 기울기가 감소하는 순서로 직선을 넣고 최솟값을 구하는 경우를 다룬다. [나무 자르기](/study/algorithms/dynamic-programming/platinum/boj-13263/)에서 사용한 그림과 예제로 시작한다.

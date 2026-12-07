@@ -9,6 +9,13 @@ tags: ["그래프", "크루스칼", "최소 스패닝 트리"]
 
 [상위 페이지 · Graph](/study/algorithms/graph/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Graph](/study/algorithms/graph/): 정점과 간선 표현, DFS와 BFS 탐색 기초
+- [Union-Find](/study/algorithms/graph/union-find/): 서로소 집합의 합치기와 대표 원소 찾기를 거의 상수 시간에 처리
+</div>
+
 ## 선행 지식
 
 - 유니온 파인드 (Union Find)

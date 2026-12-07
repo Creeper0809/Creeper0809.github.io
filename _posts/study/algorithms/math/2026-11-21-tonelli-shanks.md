@@ -9,6 +9,14 @@ tags: ["수학", "정수론", "Tonelli-Shanks"]
 
 [상위 페이지 · Math](/study/algorithms/math/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [모듈러 연산](/study/algorithms/math/modyulreo-yeonsan/): 합동식과 나머지 연산의 기본 성질
+- [분할정복을 이용한 빠른 거듭제곱](/study/algorithms/math/bunhaljeongbogeul-iyonghan-bbareun-geodeubjegob/): 지수를 이진 분해해 거듭제곱을 O(log N)에 계산
+- [페르마의 소정리와 오일러 정리](/study/algorithms/math/pereumayi-sojeongri-oilreo-jeongri/): 모듈러 곱셈 역원과 지수 축소의 핵심 정리
+</div>
+
 ### 배경 지식
 
 - [4. 2차 잉여](/study/algorithms/math/modyulreo-yeonsan/)

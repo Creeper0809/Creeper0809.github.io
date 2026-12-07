@@ -8,6 +8,12 @@ tags: ["알고리즘 대회", "AtCoder", "AtCoder Beginner Contest 437", "문제
 
 [상위 페이지 · AtCoder Beginner Contest 437](/study/algorithms/competitive-programming/atcoder-beginner-contest-437/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Greedy](/study/algorithms/greedy/): 매 단계의 지역 최선 선택이 전역 최선이 되는 조건과 증명
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-188-26946e05.png)
 
 ![image.png](/assets/images/study/algorithms/image-189-e57d51cc.png)

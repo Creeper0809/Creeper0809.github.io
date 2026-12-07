@@ -8,6 +8,12 @@ tags: ["동적 계획법", "프로그래머스", "프로그래머스 레벨 3", 
 
 [상위 페이지 · Dynamic Programming](/study/algorithms/dynamic-programming/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Dynamic Programming](/study/algorithms/dynamic-programming/): 부분 문제의 결과를 저장해 중복 계산을 줄이는 설계 원리
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-432-8a5b18b7.png)
 
 ## 문제 태그

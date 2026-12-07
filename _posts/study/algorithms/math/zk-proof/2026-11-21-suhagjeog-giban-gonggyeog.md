@@ -10,6 +10,12 @@ tags: ["수학", "영지식 증명", "암호학"]
 
 [상위 페이지 · ZK Proof](/study/algorithms/math/zk-proof/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [ZK Proof](/study/algorithms/math/zk-proof/): 영지식 증명의 기본 개념과 산술 회로 모델
+</div>
+
 ZK 프로토콜의 수학적 기반에서 발생하는 취약점을 다룬다. 암호학적 안전성 자체가 무너지는 경우로, 필드 연산의 특성이나 페어링의 수학적 성질을 악용한다.
 
 ## Modular Wrap-around

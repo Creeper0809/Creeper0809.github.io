@@ -9,6 +9,12 @@ tags: ["알고리즘 대회", "Codeforces", "Codeforces Round 1018", "문제 풀
 
 [상위 페이지 · Codeforce Round 1018 (Div. 1+Div. 2)](/study/algorithms/competitive-programming/codeforce-round-1018-div-1-div-2/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Sorting](/study/algorithms/sorting/): 정렬 알고리즘의 시간 복잡도와 비교 기반 정렬 활용
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-132-b4c286db.png)
 
 ## 문제 해석

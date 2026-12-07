@@ -10,6 +10,13 @@ tags: ["수학", "Bostan-Mori"]
 
 [상위 페이지 · Math](/study/algorithms/math/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [분할정복을 이용한 빠른 거듭제곱](/study/algorithms/math/bunhaljeongbogeul-iyonghan-bbareun-geodeubjegob/): 지수를 이진 분해해 거듭제곱을 O(log N)에 계산
+- [Fast Fourier Transform](/study/algorithms/math/fast-fourier-transform/): 다항식 곱셈과 합성곱을 O(N log N)에 계산하는 변환
+</div>
+
 ### 배경지식
 
 - [유리 함수 형태의 생성함수](/study/algorithms/math/saengseong-hamsu/)

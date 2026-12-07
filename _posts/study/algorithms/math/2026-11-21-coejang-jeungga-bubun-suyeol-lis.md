@@ -9,6 +9,13 @@ tags: ["수학", "최장 증가 부분 수열", "동적 계획법"]
 
 [상위 페이지 · Math](/study/algorithms/math/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Dynamic Programming](/study/algorithms/dynamic-programming/): 부분 문제의 결과를 저장해 중복 계산을 줄이는 설계 원리
+- [Binary Search](/study/algorithms/search/binary-search/): 단조성을 이용해 탐색 범위를 절반씩 줄이는 이분 탐색
+</div>
+
 ## 선행 지식
 
 - 다이나믹 프로그래밍

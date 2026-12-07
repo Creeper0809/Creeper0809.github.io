@@ -10,6 +10,13 @@ tags: ["수학", "조합론", "이항계수 구하기 STEP by STEP"]
 
 [상위 페이지 · Math](/study/algorithms/math/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [모듈러 연산](/study/algorithms/math/modyulreo-yeonsan/): 합동식과 나머지 연산의 기본 성질
+- [페르마의 소정리와 오일러 정리](/study/algorithms/math/pereumayi-sojeongri-oilreo-jeongri/): 모듈러 곱셈 역원과 지수 축소의 핵심 정리
+</div>
+
 ## 단순 무식(Naive Approach)
 
 단순 무식한 방법은 이항계수의 정의를 그대로 구현하는 것이다. $$_nC_r = \frac{n!}{(r!(n-r)!)}$$의 공식을 직접 계산한다.

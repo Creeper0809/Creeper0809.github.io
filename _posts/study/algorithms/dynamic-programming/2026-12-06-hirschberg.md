@@ -13,6 +13,12 @@ excerpt: "앞뒤에서 계산한 DP 행으로 최적 경로의 분할점을 찾�
 
 [일반 LCS DP](/study/algorithms/dynamic-programming/lcs/) · [Needleman–Wunsch](/study/algorithms/dynamic-programming/needleman-wunsch/) · [LCS 7 풀이](/study/algorithms/dynamic-programming/ruby/boj-18440/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [LCS](/study/algorithms/dynamic-programming/lcs/): 두 문자열의 최장 공통 부분 수열을 구하는 기본 DP 점화식
+</div>
+
 LCS 길이는 DP 한 행만으로 구할 수 있다. 하지만 문자열까지 복원하려고 하면, 이미 덮어쓴 이전 행의 값들이 필요해진다. 전체 표를 남기면 역추적이 간단해지는 대신 메모리를 `O(mn)`만큼 사용한다.
 
 **Hirschberg는 최적 경로가 지나는 중간 지점을 찾아 문제를 나누고, 양쪽에서 복원한 문자열을 이어 붙인다.** 중간 지점을 찾는 데 앞쪽 DP 행과 뒤쪽 DP 행만 사용하므로, 전체 표를 보관할 필요가 없다. 이 방법의 원래 LCS 알고리즘은 [Hirschberg의 1975년 논문](https://ics.uci.edu/~dhirschb/pubs/p341-hirschberg.pdf)에 제시되어 있다.

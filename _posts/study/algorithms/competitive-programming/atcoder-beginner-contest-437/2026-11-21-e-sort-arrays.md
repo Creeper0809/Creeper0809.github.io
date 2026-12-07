@@ -8,6 +8,12 @@ tags: ["알고리즘 대회", "AtCoder", "AtCoder Beginner Contest 437", "문제
 
 [상위 페이지 · AtCoder Beginner Contest 437](/study/algorithms/competitive-programming/atcoder-beginner-contest-437/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Trie](/study/algorithms/data-structure/trie/): 문자열 접두사를 트리 구조로 저장하고 탐색하는 자료구조
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-192-f4d49ec6.png)
 
 ![image.png](/assets/images/study/algorithms/image-193-524d8008.png)

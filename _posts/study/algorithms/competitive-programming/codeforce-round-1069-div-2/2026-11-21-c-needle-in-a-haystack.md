@@ -9,6 +9,13 @@ tags: ["알고리즘 대회", "Codeforces", "Codeforces Round 1069", "문제 풀
 
 [상위 페이지 · Codeforce Round 1069 (Div. 2)](/study/algorithms/competitive-programming/codeforce-round-1069-div-2/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Greedy](/study/algorithms/greedy/): 매 단계의 지역 최선 선택이 전역 최선이 되는 조건과 증명
+- [String](/study/algorithms/string/): 문자열 표현과 기본 패턴 매칭 개념
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-140-33a8b6b4.png)
 
 ![image.png](/assets/images/study/algorithms/image-141-cfe55cb0.png)

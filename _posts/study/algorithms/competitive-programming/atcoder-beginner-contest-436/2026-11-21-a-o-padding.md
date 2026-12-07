@@ -8,6 +8,12 @@ tags: ["알고리즘 대회", "AtCoder", "AtCoder Beginner Contest 436", "문제
 
 [상위 페이지 · AtCoder Beginner Contest 436](/study/algorithms/competitive-programming/atcoder-beginner-contest-436/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [String](/study/algorithms/string/): 문자열 표현과 기본 패턴 매칭 개념
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-170-6f409ddd.png)
 
 ![image.png](/assets/images/study/algorithms/image-171-be8f50b5.png)

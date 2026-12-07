@@ -10,6 +10,12 @@ tags: ["수학", "선형대수학"]
 
 [상위 페이지 · Math](/study/algorithms/math/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [벡터 공간과 선형 변환](/study/algorithms/math/haengryeol/begteo-gonggangwa-seonhyeong-byeonhwan/): 기저, 차원, 랭크와 선형 변환의 행렬 표현
+</div>
+
 ## 내적과 유사도
 
 실수 벡터의 표준 내적은 다음과 같다.

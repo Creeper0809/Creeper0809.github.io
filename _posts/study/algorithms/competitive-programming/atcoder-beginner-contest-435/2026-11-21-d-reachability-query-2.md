@@ -8,6 +8,12 @@ tags: ["알고리즘 대회", "AtCoder", "AtCoder Beginner Contest 435", "문제
 
 [상위 페이지 · AtCoder Beginner Contest 435](/study/algorithms/competitive-programming/atcoder-beginner-contest-435/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Graph](/study/algorithms/graph/): 정점과 간선 표현, DFS와 BFS 탐색 기초
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-164-3896da85.png)
 
 ![image.png](/assets/images/study/algorithms/image-165-e0fb4807.png)

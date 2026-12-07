@@ -9,6 +9,13 @@ tags: ["알고리즘 대회", "ICPC", "ICPC NERC 2025-2026", "문제 풀이", "�
 
 [상위 페이지 · 2025-2026 ICPC, NERC, Northern Eurasia Finals](/study/algorithms/competitive-programming/2025-2026-icpc-nerc-northern-eurasia-finals/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Greedy](/study/algorithms/greedy/): 매 단계의 지역 최선 선택이 전역 최선이 되는 조건과 증명
+- [String](/study/algorithms/string/): 문자열 표현과 기본 패턴 매칭 개념
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-146-5e94cbb5.png)
 
 ![image.png](/assets/images/study/algorithms/image-147-c45eae37.png)

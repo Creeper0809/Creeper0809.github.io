@@ -8,6 +8,12 @@ tags: ["알고리즘 대회", "AtCoder", "AtCoder Beginner Contest 435", "문제
 
 [상위 페이지 · AtCoder Beginner Contest 435](/study/algorithms/competitive-programming/atcoder-beginner-contest-435/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Implementation](/study/algorithms/implementation/): 조건 분기와 시뮬레이션을 빠짐없이 코드로 옮기는 정리
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-166-3d3e2dac.png)
 
 ![image.png](/assets/images/study/algorithms/image-167-e817c8d1.png)

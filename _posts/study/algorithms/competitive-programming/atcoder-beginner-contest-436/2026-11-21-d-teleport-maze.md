@@ -8,6 +8,12 @@ tags: ["알고리즘 대회", "AtCoder", "AtCoder Beginner Contest 436", "문제
 
 [상위 페이지 · AtCoder Beginner Contest 436](/study/algorithms/competitive-programming/atcoder-beginner-contest-436/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Bitmask](/study/algorithms/search/bitmask/): 정수 비트로 집합 상태와 부분집합을 압축 표현하는 기법
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-176-50ac5f29.png)
 
 ![image.png](/assets/images/study/algorithms/image-177-28835105.png)

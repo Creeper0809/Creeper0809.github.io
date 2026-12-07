@@ -13,6 +13,13 @@ excerpt: "문자 일치, 불일치, gap에 점수를 부여해 전역 정렬을 
 
 [일반 LCS DP](/study/algorithms/dynamic-programming/lcs/) · [Hirschberg](/study/algorithms/dynamic-programming/hirschberg/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Dynamic Programming](/study/algorithms/dynamic-programming/): 부분 문제의 결과를 저장해 중복 계산을 줄이는 설계 원리
+- [LCS](/study/algorithms/dynamic-programming/lcs/): 두 문자열의 최장 공통 부분 수열을 구하는 기본 DP 점화식
+</div>
+
 LCS에서는 두 문자열에서 같은 문자를 골라 최대한 길게 이어 붙인다. 이때 고르지 않은 문자들은 결과에서 빠진다. 문자열의 차이까지 보고 싶다면, 두 문자열 전체를 나란히 놓고 어느 문자끼리 대응하는지 표시할 수 있다.
 
 ```text

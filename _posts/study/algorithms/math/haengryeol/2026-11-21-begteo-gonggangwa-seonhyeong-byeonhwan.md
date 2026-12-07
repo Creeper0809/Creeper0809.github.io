@@ -10,6 +10,12 @@ tags: ["수학", "선형대수학"]
 
 [상위 페이지 · Math](/study/algorithms/math/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [기본 대상과 연산 (선형대수)](/study/algorithms/math/haengryeol/gibon-daesanggwa-yeonsan/): 벡터, 행렬 곱셈, 전치, 역행렬의 기본 연산
+</div>
+
 ## 벡터 공간 (Vector Space)
 
 벡터 공간은 벡터의 덧셈과 스칼라 곱이 정의되고, 그 연산이 일정한 규칙을 만족하는 집합이다. 벡터는 단순히 숫자 화살표만 의미하지 않는다. 함수, 행렬, 다항식처럼 덧셈과 스칼라 곱이 가능한 대상도 벡터가 될 수 있다.

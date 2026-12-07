@@ -10,6 +10,12 @@ tags: ["알고리즘 대회", "AtCoder", "AtCoder Regular Contest 218", "문제 
 
 [상위 페이지 · AtCoder Regular Contest 218](/study/algorithms/competitive-programming/atcoder-regular-contest-218/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [모듈러 연산](/study/algorithms/math/modyulreo-yeonsan/): 합동식과 나머지 연산의 기본 성질
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-214-9f227a4b.png)
 
 ## 문제 태그

@@ -9,6 +9,12 @@ tags: ["알고리즘 대회", "AtCoder", "AtCoder Beginner Contest 437", "문제
 
 [상위 페이지 · AtCoder Beginner Contest 437](/study/algorithms/competitive-programming/atcoder-beginner-contest-437/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Segment Tree](/study/algorithms/data-structure/segment-tree/): 구간 질의와 점 갱신을 O(log N)에 처리하는 트리
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-196-dadb2423.png)
 
 ![image.png](/assets/images/study/algorithms/image-197-0c2a4cbc.png)

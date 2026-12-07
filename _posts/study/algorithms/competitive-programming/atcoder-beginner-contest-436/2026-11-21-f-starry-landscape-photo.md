@@ -9,6 +9,13 @@ tags: ["알고리즘 대회", "AtCoder", "AtCoder Beginner Contest 436", "문제
 
 [상위 페이지 · AtCoder Beginner Contest 436](/study/algorithms/competitive-programming/atcoder-beginner-contest-436/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Fenwick Tree](/study/algorithms/data-structure/segment-tree/fenwick-tree/): 비트 연산으로 누적합과 점 갱신을 간결하게 처리하는 트리
+- [이항계수 구하기 STEP by STEP](/study/algorithms/math/ihanggyesu-guhagi-step-by-step/): 모듈러 역원과 전처리를 이용한 조합 계산
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-180-8911189e.png)
 
 ![image.png](/assets/images/study/algorithms/image-181-35740363.png)

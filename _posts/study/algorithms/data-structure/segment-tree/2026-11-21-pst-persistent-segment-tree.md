@@ -9,6 +9,12 @@ tags: ["자료 구조", "세그먼트 트리"]
 
 [상위 페이지 · Segment Tree](/study/algorithms/data-structure/segment-tree/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Segment Tree](/study/algorithms/data-structure/segment-tree/): 구간 질의와 점 갱신을 O(log N)에 처리하는 트리
+</div>
+
 PST는 세그먼트 트리의 각 버전을 모두 저장하여 과거의 상태를 조회할 수 있게 해주는 자료구조이다. 이는 각 쿼리마다 세그먼트 트리의 상태를 보존하면서 업데이트를 수행할 수 있다.
 
 ## 배경

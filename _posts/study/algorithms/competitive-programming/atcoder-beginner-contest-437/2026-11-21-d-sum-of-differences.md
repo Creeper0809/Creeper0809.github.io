@@ -9,6 +9,12 @@ tags: ["알고리즘 대회", "AtCoder", "AtCoder Beginner Contest 437", "문제
 
 [상위 페이지 · AtCoder Beginner Contest 437](/study/algorithms/competitive-programming/atcoder-beginner-contest-437/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Sorting](/study/algorithms/sorting/): 정렬 알고리즘의 시간 복잡도와 비교 기반 정렬 활용
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-190-0924cb6c.png)
 
 ![image.png](/assets/images/study/algorithms/image-191-e77aad51.png)

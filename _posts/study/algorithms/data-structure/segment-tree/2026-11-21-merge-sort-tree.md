@@ -9,6 +9,13 @@ tags: ["자료 구조", "세그먼트 트리"]
 
 [상위 페이지 · Segment Tree](/study/algorithms/data-structure/segment-tree/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Sorting](/study/algorithms/sorting/): 정렬 알고리즘의 시간 복잡도와 비교 기반 정렬 활용
+- [Segment Tree](/study/algorithms/data-structure/segment-tree/): 구간 질의와 점 갱신을 O(log N)에 처리하는 트리
+</div>
+
 머지 소트 트리는 정렬된 배열들을 세그먼트 트리 형태로 저장하여 구간 쿼리를 효율적으로 처리하는 자료구조이다.
 
 ## 배경

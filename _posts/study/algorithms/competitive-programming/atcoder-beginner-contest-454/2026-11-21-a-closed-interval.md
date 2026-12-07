@@ -10,6 +10,12 @@ tags: ["알고리즘 대회", "AtCoder", "AtCoder Beginner Contest 454", "문제
 
 [상위 페이지 · AtCoder Beginner Contest 454](/study/algorithms/competitive-programming/atcoder-beginner-contest-454/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Implementation](/study/algorithms/implementation/): 조건 분기와 시뮬레이션을 빠짐없이 코드로 옮기는 정리
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-199-7e39f080.png)
 
 ## 문제 태그

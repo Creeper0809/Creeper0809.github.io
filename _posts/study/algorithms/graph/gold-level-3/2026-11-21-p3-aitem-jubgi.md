@@ -8,6 +8,12 @@ tags: ["그래프", "프로그래머스", "프로그래머스 레벨 3", "문제
 
 [상위 페이지 · Graph](/study/algorithms/graph/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Graph](/study/algorithms/graph/): 정점과 간선 표현, DFS와 BFS 탐색 기초
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-325-767065b7.png)
 
 ![image.png](/assets/images/study/algorithms/image-326-a94a1320.png)

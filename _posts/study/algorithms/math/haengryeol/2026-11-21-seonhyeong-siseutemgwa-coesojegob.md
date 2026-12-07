@@ -10,6 +10,13 @@ tags: ["수학", "선형대수학"]
 
 [상위 페이지 · Math](/study/algorithms/math/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [기본 대상과 연산 (선형대수)](/study/algorithms/math/haengryeol/gibon-daesanggwa-yeonsan/): 벡터, 행렬 곱셈, 전치, 역행렬의 기본 연산
+- [내적 공간과 직교성](/study/algorithms/math/haengryeol/naejeog-gonggangwa-jiggyoseong/): 내적, 노름, 직교 투영과 그람 슈미트 과정
+</div>
+
 ## 선형 시스템 $$Ax=b$$
 
 행렬 $$A$$가 입력 벡터 $$x$$를 출력 벡터 $$b$$로 변환하는 관계이다. AI에서는 회귀계수 계산, 최적화, 확률모형, 신경망 계산을 이해하는 기초가 된다.

@@ -10,6 +10,12 @@ tags: ["수학", "선형대수학"]
 
 [상위 페이지 · Math](/study/algorithms/math/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [벡터 공간과 선형 변환](/study/algorithms/math/haengryeol/begteo-gonggangwa-seonhyeong-byeonhwan/): 기저, 차원, 랭크와 선형 변환의 행렬 표현
+</div>
+
 ## 고유값과 고유벡터
 
 정사각행렬 $$A$$에 대해 0이 아닌 벡터 $$v$$가 다음을 만족하면 $$v$$는 고유벡터, $$\lambda$$는 고유값이다.

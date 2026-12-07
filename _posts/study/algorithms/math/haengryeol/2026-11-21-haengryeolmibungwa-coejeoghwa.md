@@ -9,6 +9,13 @@ tags: ["수학", "선형대수학"]
 
 [상위 페이지 · Math](/study/algorithms/math/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [기본 대상과 연산 (선형대수)](/study/algorithms/math/haengryeol/gibon-daesanggwa-yeonsan/): 벡터, 행렬 곱셈, 전치, 역행렬의 기본 연산
+- [선형 시스템과 최소제곱](/study/algorithms/math/haengryeol/seonhyeong-siseutemgwa-coesojegob/): 가우스 소거법과 과결정 선형 시스템의 최소제곱 해
+</div>
+
 ## 미분 결과의 형태
 
 행렬미분에서는 입력과 출력의 shape을 먼저 확인한다.

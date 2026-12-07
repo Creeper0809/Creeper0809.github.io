@@ -10,6 +10,12 @@ tags: ["탐색", "백트래킹"]
 
 [상위 페이지 · Back-Tracking](/study/algorithms/search/back-tracking/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Back-Tracking](/study/algorithms/search/back-tracking/): 유망하지 않은 분기를 조기에 가지치기하는 재귀 탐색
+</div>
+
 Knuth X 알고리즘은 Exact Cover 문제를 해결하기 위해 Donald Knuth가 고안한 알고리즘이다. 
 
 이 알고리즘은 DLX(Dancing Links) 기법을 사용하여 효율적으로 구현된 재귀적, 비결정적, 깊이 우선 역추적 알고리즘이다.

@@ -10,6 +10,13 @@ tags: ["수학", "암호학", "Coppersmith Attack"]
 
 [상위 페이지 · Math](/study/algorithms/math/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [RSA](/study/algorithms/math/rsa/): 소인수분해 난제와 오일러 정리 기반의 공개키 암호
+- [Lenstra-Lenstra-Lovasz (LLL)](/study/algorithms/math/lenstra-lenstra-lovasz/): 격자에서 짧은 기저 벡터를 찾는 기저 축소 알고리즘
+</div>
+
 ### 배경지식
 
 - [RSA](/study/algorithms/math/rsa/)

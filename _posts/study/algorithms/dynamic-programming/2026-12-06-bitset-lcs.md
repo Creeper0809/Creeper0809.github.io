@@ -13,6 +13,13 @@ excerpt: "ACAYKP와 CAPCAK의 그림으로 DP 행을 비트셋에 담는 과정�
 
 [일반 LCS DP](/study/algorithms/dynamic-programming/lcs/) · [Hirschberg](/study/algorithms/dynamic-programming/hirschberg/) · [LCS 7 풀이](/study/algorithms/dynamic-programming/ruby/boj-18440/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [LCS](/study/algorithms/dynamic-programming/lcs/): 두 문자열의 최장 공통 부분 수열을 구하는 기본 DP 점화식
+- [Bitmask](/study/algorithms/search/bitmask/): 정수 비트로 집합 상태와 부분집합을 압축 표현하는 기법
+</div>
+
 일반 LCS DP는 한 행을 갱신할 때 두 번째 문자열의 모든 칸을 순회한다. 이 행에서 이웃한 값의 차이는 항상 0 또는 1이다. 차이만 비트에 저장하면 64개 위치를 한 워드에 담고, 비트 연산으로 여러 칸을 함께 갱신할 수 있다.
 
 `A = ACAYKP`, `B = CAPCAK`를 예제로 사용한다. A를 한 글자씩 처리하면서 B의 각 접두사와 만들 수 있는 LCS 길이를 관리한다. [일반 LCS DP](/study/algorithms/dynamic-programming/lcs/)의 접두사 상태와 같은 정보를 압축하는 과정이다.

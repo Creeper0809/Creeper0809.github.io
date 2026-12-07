@@ -10,6 +10,12 @@ tags: ["수학", "영지식 증명", "암호학"]
 
 [상위 페이지 · ZK Proof](/study/algorithms/math/zk-proof/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [ZK Proof](/study/algorithms/math/zk-proof/): 영지식 증명의 기본 개념과 산술 회로 모델
+</div>
+
 구현체 공격은 ZK 프로토콜의 이론적 설계는 안전하지만, 실제 구현 과정에서 발생하는 취약점을 악용하는 공격이다. 암호학적 프로토콜 자체의 결함이 아닌, 코드 작성, 배포, 통합 단계에서의 실수로 인해 발생한다.
 
 ## Fiat-Shamir 취약점

@@ -9,6 +9,14 @@ tags: ["알고리즘 대회", "AtCoder", "AtCoder Beginner Contest 435", "문제
 
 [상위 페이지 · AtCoder Beginner Contest 435](/study/algorithms/competitive-programming/atcoder-beginner-contest-435/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [기본적인 트리](/study/algorithms/data-structure/gibonjeogin-teuri/): 트리의 기본 용어, 순회 방식, 재귀 구조
+- [Dynamic Programming](/study/algorithms/dynamic-programming/): 부분 문제의 결과를 저장해 중복 계산을 줄이는 설계 원리
+- [Heap](/study/algorithms/data-structure/heap/): 완전 이진 트리 기반의 최솟값, 최댓값 관리
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-168-d9a2a397.png)
 
 ![image.png](/assets/images/study/algorithms/image-169-71270342.png)

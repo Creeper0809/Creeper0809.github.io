@@ -9,6 +9,12 @@ tags: ["알고리즘 대회", "ICPC", "ICPC NERC 2025-2026", "문제 풀이", "�
 
 [상위 페이지 · 2025-2026 ICPC, NERC, Northern Eurasia Finals](/study/algorithms/competitive-programming/2025-2026-icpc-nerc-northern-eurasia-finals/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Dynamic Programming](/study/algorithms/dynamic-programming/): 부분 문제의 결과를 저장해 중복 계산을 줄이는 설계 원리
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-154-9cb5376a.png)
 
 ![image.png](/assets/images/study/algorithms/image-155-e1303250.png)

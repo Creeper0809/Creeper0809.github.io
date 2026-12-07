@@ -10,6 +10,13 @@ tags: ["그래프", "강한 연결 요소"]
 
 [상위 페이지 · Graph](/study/algorithms/graph/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Graph](/study/algorithms/graph/): 정점과 간선 표현, DFS와 BFS 탐색 기초
+- [Stack](/study/algorithms/data-structure/stack/): 후입선출(LIFO) 구조와 스택 활용 패턴
+</div>
+
 SCC란 유향 그래프(Directed Graph) 안에서 서로 강하게 연결되어 있는 정점들의 부분집합을 의미한다. 즉, 같은 SCC에 속한 모든 정점들은 서로 도달 가능한 경로가 존재한다.
 
 "강하게 연결"되어 있다는 것은 하나의 사이클이 형성되는 경우를 뜻한다. 이는 그래프 이론에서 중요한 개념으로, 하나의 SCC 내의 임의의 두 정점 u와 v 사이에는 항상 u에서 v로 가는 경로와 v에서 u로 가는 경로가 모두 존재한다는 것을 의미한다. 다시 말해, 같은 SCC 내에서는 어떤 정점에서 시작하더라도 모든 다른 정점들을 방문할 수 있고, 다시 원래 정점으로 돌아올 수 있는 경로가 존재한다.

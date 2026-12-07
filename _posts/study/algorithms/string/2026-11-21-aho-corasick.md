@@ -9,6 +9,13 @@ tags: ["문자열", "아호 코라식"]
 
 [상위 페이지 · String](/study/algorithms/string/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Trie](/study/algorithms/data-structure/trie/): 문자열 접두사를 트리 구조로 저장하고 탐색하는 자료구조
+- [KMP](/study/algorithms/string/kmp/): 실패 함수(접두사 함수)로 문자열 패턴 매칭을 선형 시간에 처리
+</div>
+
 ## 선행 지식
 
 - [KMP](/study/algorithms/string/kmp/)

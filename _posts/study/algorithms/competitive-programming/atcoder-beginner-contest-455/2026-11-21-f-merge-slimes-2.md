@@ -9,6 +9,14 @@ tags: ["알고리즘 대회", "AtCoder", "AtCoder Beginner Contest 455", "문제
 
 [상위 페이지 · AtCoder Beginner Contest 455](/study/algorithms/competitive-programming/atcoder-beginner-contest-455/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Segment Tree](/study/algorithms/data-structure/segment-tree/): 구간 질의와 점 갱신을 O(log N)에 처리하는 트리
+- [Segment Tree with Lazy Propagation](/study/algorithms/data-structure/segment-tree/segement-tree-with-lazy-propagation/): 구간 업데이트를 지연 전파로 O(log N)에 처리하는 기법
+- [모듈러 연산](/study/algorithms/math/modyulreo-yeonsan/): 합동식과 나머지 연산의 기본 성질
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-213-1799945b.png)
 
 ## 문제 태그

@@ -10,6 +10,13 @@ tags: ["수학", "암호학", "Shamir’s Secret Sharing"]
 
 [상위 페이지 · Math](/study/algorithms/math/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [모듈러 연산](/study/algorithms/math/modyulreo-yeonsan/): 합동식과 나머지 연산의 기본 성질
+- [Lagrange 보간법](/study/algorithms/math/lagrange-boganbeob/): 주어진 점들을 지나는 다항식의 값을 직접 보간하는 공식
+</div>
+
 ## 선행 지식
 
 - [Lagrange 보간법](/study/algorithms/math/lagrange-boganbeob/)

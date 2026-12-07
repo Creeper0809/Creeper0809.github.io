@@ -9,6 +9,12 @@ tags: ["코딩 테스트", "문제 풀이", "구현", "반복 시뮬레이션"]
 
 [상위 페이지 · Etc](/study/algorithms/etc/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Implementation](/study/algorithms/implementation/): 조건 분기와 시뮬레이션을 빠짐없이 코드로 옮기는 정리
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-499-c2a107b8.png)
 
 ## 문제 태그

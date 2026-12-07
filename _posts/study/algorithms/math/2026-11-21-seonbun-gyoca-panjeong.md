@@ -9,6 +9,12 @@ tags: ["수학", "기하학", "선분 교차 판정"]
 
 [상위 페이지 · Math](/study/algorithms/math/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [CCW (Counter Clock Wise)](/study/algorithms/math/ccw-counter-clock-wise/): 외적 부호로 세 점의 방향성을 판별하는 기하 기초
+</div>
+
 선분 교차 판정은 컴퓨터 그래픽스, 게임 개발, 계산 기하학 등 다양한 분야에서 중요한 알고리즘이다. 두 선분이 서로 교차하는지 여부를 판단하는 방법으로, 충돌 감지, 클리핑, 다각형 처리 등에 활용된다.
 
 ## 기본 개념

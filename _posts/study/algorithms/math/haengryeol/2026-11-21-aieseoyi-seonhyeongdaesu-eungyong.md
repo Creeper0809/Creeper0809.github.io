@@ -10,6 +10,13 @@ tags: ["수학", "선형대수학"]
 
 [상위 페이지 · Math](/study/algorithms/math/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [고유값과 행렬 분해](/study/algorithms/math/haengryeol/goyugabsgwa-haengryeol-bunhae/): 고유값, 고유벡터, 대각화와 특이값 분해(SVD)
+- [행렬미분과 최적화](/study/algorithms/math/haengryeol/haengryeolmibungwa-coejeoghwa/): 그래디언트, 헤시안과 행렬 형태의 미분 규칙
+</div>
+
 ## 완전연결층
 
 배치 입력 $$X\in\mathbb{R}^{B\times d_{in}}$$, 가중치 $$W\in\mathbb{R}^{d_{in}\times d_{out}}$$, 편향 $$b\in\mathbb{R}^{d_{out}}$$에 대해

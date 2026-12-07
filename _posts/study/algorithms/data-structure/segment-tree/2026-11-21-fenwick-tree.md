@@ -9,6 +9,13 @@ tags: ["자료 구조", "세그먼트 트리"]
 
 [상위 페이지 · Segment Tree](/study/algorithms/data-structure/segment-tree/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Bitmask](/study/algorithms/search/bitmask/): 정수 비트로 집합 상태와 부분집합을 압축 표현하는 기법
+- [Segment Tree](/study/algorithms/data-structure/segment-tree/): 구간 질의와 점 갱신을 O(log N)에 처리하는 트리
+</div>
+
 펜윅 트리는 1994년 Peter M. Fenwick가 제안한 자료구조로, 구간 합을 구하거나 값을 업데이트하는 연산을 효율적으로 수행할 수 있는 자료구조이다.
 
 ## 배경

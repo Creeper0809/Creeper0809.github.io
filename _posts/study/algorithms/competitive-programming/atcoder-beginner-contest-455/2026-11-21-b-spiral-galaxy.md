@@ -10,6 +10,13 @@ tags: ["알고리즘 대회", "AtCoder", "AtCoder Beginner Contest 455", "문제
 
 [상위 페이지 · AtCoder Beginner Contest 455](/study/algorithms/competitive-programming/atcoder-beginner-contest-455/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Brute Force](/study/algorithms/search/brute-force/): 가능한 경우를 체계적으로 탐색하는 완전 탐색 기초
+- [Implementation](/study/algorithms/implementation/): 조건 분기와 시뮬레이션을 빠짐없이 코드로 옮기는 정리
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-209-de102981.png)
 
 ## 문제 태그

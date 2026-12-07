@@ -10,6 +10,12 @@ tags: ["게임 이론", "스프라그 그런디"]
 
 [상위 페이지 · Game Theory](/study/algorithms/game-theory/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Game Theory](/study/algorithms/game-theory/): 승리 상태와 패배 상태, 님 게임의 기본 원리
+</div>
+
 ## 스프라그 - 그런디의 조건
 
 **순차적 게임(sequential game)**

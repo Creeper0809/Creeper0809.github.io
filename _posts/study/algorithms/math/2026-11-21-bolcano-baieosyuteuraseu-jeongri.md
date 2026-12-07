@@ -10,6 +10,12 @@ tags: ["수학", "미적분학", "볼차노-바이어슈트라스 정리"]
 
 [상위 페이지 · Math](/study/algorithms/math/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [극한](/study/algorithms/math/geughan/): 수열과 함수의 수렴 정의와 극한의 성질
+</div>
+
 수학, 특히 실해석학에서 **볼차노-바이어슈트라스 정리(Bolzano–Weierstrass theorem)**는 베르나르트 볼차노와 카를 바이어슈트라스의 이름을 딴 정리로, 유한 차원 유클리드 공간 $$\mathbb{R}^n$$에서의 수렴에 대한 기본 결과이다. 이 정리는 $$\mathbb{R}^n$$ 안의 모든 **유계인 무한 수열**은 **수렴하는 부분수열**을 가진다는 것을 기술한다.
 
 ## 배경지식

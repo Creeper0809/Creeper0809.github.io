@@ -10,6 +10,12 @@ tags: ["알고리즘 대회", "AtCoder", "AtCoder Beginner Contest 454", "문제
 
 [상위 페이지 · AtCoder Beginner Contest 454](/study/algorithms/competitive-programming/atcoder-beginner-contest-454/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [모듈러 연산](/study/algorithms/math/modyulreo-yeonsan/): 합동식과 나머지 연산의 기본 성질
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-206-de5e902a.png)
 
 ![image.png](/assets/images/study/algorithms/image-207-ef32dea7.png)

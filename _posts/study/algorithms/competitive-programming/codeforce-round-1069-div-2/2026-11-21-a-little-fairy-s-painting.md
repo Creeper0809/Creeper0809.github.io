@@ -9,6 +9,12 @@ tags: ["알고리즘 대회", "Codeforces", "Codeforces Round 1069", "문제 풀
 
 [상위 페이지 · Codeforce Round 1069 (Div. 2)](/study/algorithms/competitive-programming/codeforce-round-1069-div-2/)
 
+<div class="notice--info" markdown="1">
+**먼저 읽으면 좋은 글**
+
+- [Implementation](/study/algorithms/implementation/): 조건 분기와 시뮬레이션을 빠짐없이 코드로 옮기는 정리
+</div>
+
 ![image.png](/assets/images/study/algorithms/image-136-8fde1ee0.png)
 
 ![image.png](/assets/images/study/algorithms/image-137-1e87c309.png)
