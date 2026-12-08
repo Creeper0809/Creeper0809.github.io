@@ -713,8 +713,215 @@ def render_flow_vs_congestion() -> None:
     save_retina(img, OUT / "tcp-flow-vs-congestion.png", W, H)
 
 
+def render_header_anatomy() -> None:
+    W, H = 1280, 560
+    img = new_canvas(W, H)
+
+    # Left card: UDP Header (x=28..624, w=596), Right card: TCP Header (x=656..1252, w=596)
+    shadow_box(img, 28, 22, 596, 516, r=14)
+    shadow_box(img, 656, 22, 596, 516, r=14)
+
+    # Semi-transparent zoom trapezoids (drawn onto alpha overlay before crisp lines)
+    overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    od = ImageDraw.Draw(overlay)
+
+    # Left (UDP) grid coords: 32 bits * 16px = 512px
+    # Center of left card = 326 -> grid x = 70..582
+    ux0, gw = 70, 512
+    # Mini IP datagram bar at y=74..110 (w=456, x=98..554)
+    # [IP Header proto=17: 98..258] [UDP 8B: 258..354] [UDP Data: 354..554]
+    od.polygon(
+        [(sc(258), sc(110)), (sc(354), sc(110)), (sc(ux0 + gw), sc(166)), (sc(ux0), sc(166))],
+        fill=(13, 148, 136, 26),
+    )
+
+    # Right (TCP) grid coords: 32 bits * 16px = 512px
+    # Shift slightly left inside right card to leave room for right-side 20B/60B bracket
+    # Card x=656..1252 -> grid x=678..1190 (right room 1190..1244 = 54px)
+    tx0 = 678
+    # Mini IP datagram bar at y=74..110 (w=456, x=706..1162)
+    # [IP Header proto=6: 706..866] [TCP 20B: 866..976] [TCP Data: 976..1162]
+    od.polygon(
+        [(sc(866), sc(110)), (sc(976), sc(110)), (sc(tx0 + gw), sc(166)), (sc(tx0), sc(166))],
+        fill=(37, 99, 235, 24),
+    )
+    img.alpha_composite(overlay)
+
+    d = ImageDraw.Draw(img)
+
+    # --- Helper for mini IP packet bar ---
+    def draw_ip_strip(x_start: float, proto_str: str, l4_label: str, l4_w: float,
+                      data_label: str, l4_bg, l4_bd, l4_fg) -> None:
+        y0, h = 74, 36
+        ip_w = 160
+        total_w = 456
+        data_w = total_w - ip_w - l4_w
+        # IP Header
+        d.rectangle((sc(x_start), sc(y0), sc(x_start + ip_w), sc(y0 + h)),
+                    fill=SLATE_BG, outline=SLATE_BD, width=max(1, sc(1.3)))
+        draw_centered_text(d, x_start + ip_w / 2, y0 + 12, "IP Header", mono(9.5, "Bold"), fill=INK)
+        draw_centered_text(d, x_start + ip_w / 2, y0 + 25, proto_str, mono(8.5, "SemiBold"), fill=INK_MUTED)
+        # L4 Header
+        lx = x_start + ip_w
+        d.rectangle((sc(lx), sc(y0), sc(lx + l4_w), sc(y0 + h)),
+                    fill=l4_bg, outline=l4_bd, width=max(1, sc(1.6)))
+        draw_centered_text(d, lx + l4_w / 2, y0 + h / 2, l4_label, mono(9.5, "Bold"), fill=l4_fg)
+        # Payload
+        dx = lx + l4_w
+        d.rectangle((sc(dx), sc(y0), sc(dx + data_w), sc(y0 + h)),
+                    fill=WHITE, outline=SLATE_BD, width=max(1, sc(1.3)))
+        draw_centered_text(d, dx + data_w / 2, y0 + h / 2, data_label, mono(9.5, "SemiBold"), fill=INK_SUB)
+
+    # --- Helper for 32-bit ruler ---
+    def draw_bit_ruler(x0: float, y_base: float) -> None:
+        for bit, label in [(0, "0"), (4, "4"), (8, "8"), (16, "16"), (31, "31")]:
+            bx = x0 + (bit * 16 if bit < 31 else gw)
+            anchor = "mb"
+            if bit == 0:
+                anchor = "lb"
+            elif bit == 31:
+                anchor = "rb"
+            d.text((sc(bx), sc(y_base - 4)), label, font=mono(9.5, "SemiBold"), fill=INK_MUTED, anchor=anchor)
+
+    def draw_field(x: float, y: float, w: float, h: float, title: str, bits: str | None = None,
+                   fill=WHITE, outline=SLATE_BD, title_color=INK, dashed: bool = False) -> None:
+        if dashed:
+            d.rectangle((sc(x), sc(y), sc(x + w), sc(y + h)), fill=fill)
+            dashed_line(d, x, y, x + w, y, color=outline, width=1.4)
+            dashed_line(d, x, y + h, x + w, y + h, color=outline, width=1.4)
+            dashed_line(d, x, y, x, y + h, color=outline, width=1.4)
+            dashed_line(d, x + w, y, x + w, y + h, color=outline, width=1.4)
+        else:
+            d.rectangle((sc(x), sc(y), sc(x + w), sc(y + h)),
+                        fill=fill, outline=outline, width=max(1, sc(1.3)))
+        if bits:
+            draw_centered_text(d, x + w / 2, y + h / 2 - 7, title, mono(10.5, "Bold"), fill=title_color)
+            draw_centered_text(d, x + w / 2, y + h / 2 + 9, bits, mono(9, "Regular"), fill=INK_MUTED)
+        else:
+            draw_centered_text(d, x + w / 2, y + h / 2, title, mono(10.5, "Bold"), fill=title_color)
+
+    # =====================================================
+    # LEFT CARD: UDP Header (8 bytes fixed)
+    # =====================================================
+    draw_pill(
+        d, 326, 48, "UDP Header  (8 bytes)",
+        mono(12.5, "Bold"), fill=TEAL_BG, outline=TEAL_BD, text_color=TEAL_DARK, px=14, py=4.5, r=8,
+    )
+    draw_ip_strip(98, "proto = 17", "UDP 8B", 96, "UDP Payload", TEAL_BG, TEAL, TEAL_DARK)
+
+    # Bit ruler for UDP (0, 16, 31)
+    for bit, label, anc in [(0, "0", "lb"), (16, "16", "mb"), (31, "31", "rb")]:
+        bx = ux0 + (bit * 16 if bit < 31 else gw)
+        d.text((sc(bx), sc(161)), label, font=mono(9.5, "SemiBold"), fill=INK_MUTED, anchor=anc)
+
+    uy = 166
+    rh = 52
+    # Row 0: Source Port (16) | Destination Port (16)
+    draw_field(ux0, uy, 256, rh, "Source Port", "16 bits", fill=TEAL_BG, outline=TEAL_BD, title_color=TEAL_DARK)
+    draw_field(ux0 + 256, uy, 256, rh, "Destination Port", "16 bits", fill=TEAL_BG, outline=TEAL_BD, title_color=TEAL_DARK)
+    # Row 1: Length (16) | Checksum (16)
+    draw_field(ux0, uy + rh, 256, rh, "Length", "16 bits", fill=WHITE, outline=SLATE_BD)
+    draw_field(ux0 + 256, uy + rh, 256, rh, "Checksum", "16 bits", fill=WHITE, outline=SLATE_BD)
+
+    # Crisp outer border around 8B UDP header
+    d.rectangle((sc(ux0), sc(uy), sc(ux0 + gw), sc(uy + rh * 2)), outline=TEAL, width=max(1, sc(1.8)))
+
+    # Subtle 8B fixed pill below UDP header + ghost scale reference matching TCP 20B height
+    d.rectangle((sc(ux0), sc(uy + rh * 2 + 12), sc(ux0 + gw), sc(uy + rh * 5 + 14)),
+                fill=BG)
+    dashed_line(d, ux0, uy + rh * 2 + 12, ux0 + gw, uy + rh * 2 + 12, color=CARD_BD, width=1.2)
+    dashed_line(d, ux0, uy + rh * 5 + 14, ux0 + gw, uy + rh * 5 + 14, color=CARD_BD, width=1.2)
+    dashed_line(d, ux0, uy + rh * 2 + 12, ux0, uy + rh * 5 + 14, color=CARD_BD, width=1.2)
+    dashed_line(d, ux0 + gw, uy + rh * 2 + 12, ux0 + gw, uy + rh * 5 + 14, color=CARD_BD, width=1.2)
+    draw_pill(
+        d, ux0 + gw / 2, uy + rh * 3.5 + 13,
+        "Fixed 8 bytes  (No Seq / Ack / Window / Options)",
+        mono(10.5, "SemiBold"), fill=WHITE, outline=TEAL_BD, text_color=TEAL_DARK, px=12, py=5, r=8,
+    )
+
+    # =====================================================
+    # RIGHT CARD: TCP Header (20 ~ 60 bytes, RFC 9293)
+    # =====================================================
+    draw_pill(
+        d, 954, 48, "TCP Header  (20 ~ 60 bytes)",
+        mono(12.5, "Bold"), fill=BLUE_BG, outline=BLUE_BD, text_color=BLUE_DARK, px=14, py=4.5, r=8,
+    )
+    draw_ip_strip(706, "proto = 6", "TCP 20B", 110, "TCP Payload", BLUE_BG, BLUE, BLUE_DARK)
+
+    draw_bit_ruler(tx0, 165)
+
+    ty = 166
+    # Row 0: Source Port (16) | Destination Port (16)
+    draw_field(tx0, ty, 256, rh, "Source Port", "16 bits", fill=BLUE_BG, outline=BLUE_BD, title_color=BLUE_DARK)
+    draw_field(tx0 + 256, ty, 256, rh, "Destination Port", "16 bits", fill=BLUE_BG, outline=BLUE_BD, title_color=BLUE_DARK)
+
+    # Row 1: Sequence Number (32)
+    draw_field(tx0, ty + rh, 512, rh, "Sequence Number", "32 bits", fill=WHITE, outline=SLATE_BD)
+
+    # Row 2: Acknowledgment Number (32)
+    draw_field(tx0, ty + rh * 2, 512, rh, "Acknowledgment Number", "32 bits", fill=WHITE, outline=SLATE_BD)
+
+    # Row 3 (taller for 8 vertical flags): Offset(4) | Rsrvd(4) | 8 Flags(8) | Window(16)
+    rh3 = 66
+    y3 = ty + rh * 3
+    draw_field(tx0, y3, 64, rh3, "Offset", "4b", fill=SLATE_BG, outline=SLATE_BD)
+    draw_field(tx0 + 64, y3, 64, rh3, "Rsrvd", "4b", fill=SLATE_BG, outline=SLATE_BD, title_color=INK_MUTED)
+
+    # 8 control flags (RFC 9293: bits 8..15 -> 16px each)
+    flags = ["CWR", "ECE", "URG", "ACK", "PSH", "RST", "SYN", "FIN"]
+    hi_flags = {"ACK", "RST", "SYN", "FIN"}
+    for i, fl in enumerate(flags):
+        fx = tx0 + 128 + i * 16
+        f_bg = AMBER_BG if fl in hi_flags else SLATE_BG
+        f_bd = AMBER_BD if fl in hi_flags else SLATE_BD
+        f_fg = AMBER_DARK if fl in hi_flags else INK_SUB
+        d.rectangle((sc(fx), sc(y3), sc(fx + 16), sc(y3 + rh3)),
+                    fill=f_bg, outline=f_bd, width=max(1, sc(1.1)))
+        for ci, ch in enumerate(fl):
+            draw_centered_text(d, fx + 8, y3 + 15 + ci * 18, ch, mono(9.5, "Bold"), fill=f_fg)
+
+    draw_field(tx0 + 256, y3, 256, rh3, "Window (rwnd)", "16 bits", fill=TEAL_BG, outline=TEAL_BD, title_color=TEAL_DARK)
+
+    # Row 4: Checksum (16) | Urgent Pointer (16)
+    y4 = y3 + rh3
+    draw_field(tx0, y4, 256, rh, "Checksum", "16 bits", fill=WHITE, outline=SLATE_BD)
+    draw_field(tx0 + 256, y4, 256, rh, "Urgent Pointer", "16 bits", fill=WHITE, outline=SLATE_BD)
+
+    # Crisp outer border around base 20-byte TCP header
+    base_end = y4 + rh
+    d.rectangle((sc(tx0), sc(ty), sc(tx0 + gw), sc(base_end)), outline=BLUE, width=max(1, sc(1.8)))
+
+    # Row 5 (dashed): Options & Padding (0 ~ 40 bytes)
+    y5 = base_end + 4
+    rh5 = 50
+    draw_field(
+        tx0, y5, 512, rh5,
+        "Options & Padding  (MSS, Window Scale, SACK, Timestamps)",
+        "0 ~ 40 bytes",
+        fill=SLATE_BG, outline=BLUE_BD, title_color=BLUE_DARK, dashed=True,
+    )
+
+    # Right-side dimension bracket for 20B base and 0~40B options
+    bx = tx0 + gw + 14
+    # 20B bracket
+    d.line((sc(bx - 4), sc(ty + 2), sc(bx), sc(ty + 2)), fill=BLUE, width=max(1, sc(1.6)))
+    d.line((sc(bx), sc(ty + 2), sc(bx), sc(base_end - 2)), fill=BLUE, width=max(1, sc(1.6)))
+    d.line((sc(bx - 4), sc(base_end - 2), sc(bx), sc(base_end - 2)), fill=BLUE, width=max(1, sc(1.6)))
+    draw_centered_text(d, bx + 20, (ty + base_end) / 2, "20B", mono(10.5, "Bold"), fill=BLUE_DARK)
+
+    # Options bracket
+    d.line((sc(bx - 4), sc(y5 + 2), sc(bx), sc(y5 + 2)), fill=INK_MUTED, width=max(1, sc(1.4)))
+    d.line((sc(bx), sc(y5 + 2), sc(bx), sc(y5 + rh5 - 2)), fill=INK_MUTED, width=max(1, sc(1.4)))
+    d.line((sc(bx - 4), sc(y5 + rh5 - 2), sc(bx), sc(y5 + rh5 - 2)), fill=INK_MUTED, width=max(1, sc(1.4)))
+    draw_centered_text(d, bx + 20, y5 + rh5 / 2 - 6, "0~", mono(9, "SemiBold"), fill=INK_MUTED)
+    draw_centered_text(d, bx + 20, y5 + rh5 / 2 + 8, "40B", mono(9, "SemiBold"), fill=INK_MUTED)
+
+    save_retina(img, OUT / "tcp-udp-header-anatomy.png", W, H)
+
+
 if __name__ == "__main__":
+    render_header_anatomy()
     render_handshakes()
     render_stream_vs_datagram()
     render_flow_vs_congestion()
-    print("Rendered 3 TCP/UDP diagrams to", OUT)
+    print("Rendered 4 TCP/UDP diagrams to", OUT)
