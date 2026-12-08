@@ -14,7 +14,8 @@
 
 .page__content mjx-container {
   max-inline-size: 100%;
-  overflow-x: auto;
+  // MathJax handles line breaking; auto overflow creates vertical glyph scrollbars.
+  overflow: visible;
 
   &[display="true"] {
     padding-block: 0.2em;
