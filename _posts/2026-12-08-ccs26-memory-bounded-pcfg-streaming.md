@@ -39,9 +39,9 @@ $$
 
 ## 프로토콜은 어떻게 동작하는가
 
-![Memory-Bounded PCFG Streaming의 상태·역할 분리와 정상·복구 메시지 흐름](/assets/images/papers/memory-bounded-pcfg-streaming/protocol-architecture.png)
+![논문 Figure 1: Memory-Bounded PCFG Streaming의 상태·역할 분리와 정상·복구 경로](/assets/images/papers/memory-bounded-pcfg-streaming/protocol-architecture.png)
 
-*논문 Figure 1을 바탕으로 재구성한 전체 구조. 왼쪽은 상태와 역할 분리, 오른쪽은 정상 처리와 타임아웃·장애 복구 흐름이다.*
+*논문 Figure 1. 왼쪽은 상태와 역할 분리, 오른쪽은 정상 처리와 타임아웃·장애 복구 흐름이다.*
 
 ### 비밀번호 목록 대신 숫자 구간을 넘긴다
 
@@ -94,13 +94,13 @@ Coordinator가 `[10000, 20000)` 구간을 Generator에게 맡겼다고 가정해
 
 *\* 실패한 청크는 영구 완료 건수에서 제외했다.*
 
-![100억 후보 생성 실험의 최대 RSS 비교와 5,000 후보 ACK 회수 절제 실험 결과](/assets/images/papers/memory-bounded-pcfg-streaming/evaluation-results.png)
-
-*논문 Table 1과 Figure 2(b)의 측정 수치를 정리한 비교 그래프.*
-
 제안 시스템은 100억 개 후보를 초당 537만 개 속도로 1,864.68초 만에 끝까지 생성했다. 최대 메모리 사용량은 682.92 MiB로 8 GiB 상한의 10%도 쓰지 않았고, 실행 종료 시 미확인 배치는 0건이었다.
 
 반면 `pcfg-manager` 표준 구성은 기본 적응형 정책 아래 청크 크기가 계속 불어나면서 한 번에 490만 개가 넘는 문법 변수를 구체화해야 했다. 최대 메모리가 제안 시스템의 12.3배인 8,399.93 MiB까지 치솟으며 31.64초 만에 크래시로 중단됐고, 목표 100억 개 중 약 0.02%인 212만 개만 완료 기록으로 남았다.
+
+![논문 Figure 2: ACK 회수 활성화 시 최대 상주 레코드 수와 5,000 후보 절제 실험 결과](/assets/images/papers/memory-bounded-pcfg-streaming/evaluation-results.png)
+
+*논문 Figure 2. 왼쪽은 ACK 회수를 켠 상태에서 1K·20K·100K 구간 모두 최대 76개 레코드를 유지한 결과이고, 오른쪽은 5,000 후보에서 회수를 껐을 때 5,015개로 66배 증가한 절제 실험이다.*
 
 정확성과 장애 복구도 별도로 검증했다. 1,000번째, 2만 번째, 10만 번째 지점에서 생성된 해시는 수학적 기준 결과와 정확히 일치했다. Coordinator를 의도적으로 강제 종료하고 워커를 늦게 합류시키는 실험에서도 모든 레코드를 빠짐없이 회수했고, 메모리에 동시에 상주한 레코드는 최대 76개로 유지됐다.
 
