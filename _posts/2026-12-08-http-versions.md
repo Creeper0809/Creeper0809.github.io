@@ -14,6 +14,7 @@ toc: true
 이 글은 TCP 바이트 스트림, 3-Way Handshake, Slow Start, UDP 데이터그램의 차이를 바탕으로 HTTP 버전별 진화를 설명한다. 아래 글을 먼저 보면 HTTP/2의 한계와 HTTP/3이 UDP를 선택한 이유가 훨씬 선명하게 연결된다.
 
 - [TCP와 UDP](/network/tcp-and-udp/): L4 헤더 구조, 4-Tuple, 바이트 스트림 프레이밍, 흐름 제어와 혼잡 제어 정리
+- [HTTPS와 TLS가 동작하는 원리](/network/https-and-tls/): TLS 1.2와 TLS 1.3 핸드셰이크 RTT, 인증서 검증, ALPN과 SNI 정리
 - [IP 주소와 서브넷, CIDR, 라우팅 테이블이 동작하는 원리](/network/ip-subnet-cidr-routing/): IPv4 주소 구조와 라우팅 테이블의 경로 선택 원리
 </div>
 
