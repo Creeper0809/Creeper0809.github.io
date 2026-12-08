@@ -1,5 +1,5 @@
 ---
-title: "HTTP/1.1, HTTP/2, HTTP/3: 프레이밍, HOL Blocking, QUIC으로 이어진 진화"
+title: "HTTP/1.1, HTTP/2, HTTP/3의 차이"
 date: 2026-12-08 01:00:00 +0900
 permalink: /network/http-versions/
 excerpt: "HTTP/1.1의 텍스트 프레이밍과 L7 HOL Blocking, HTTP/2의 바이너리 멀티플렉싱과 HPACK 및 TCP HOL Blocking, HTTP/3과 QUIC의 독립 스트림, 1-RTT 핸드셰이크, Connection Migration을 정리한다."
@@ -13,7 +13,7 @@ toc: true
 
 이 글은 TCP 바이트 스트림, 3-Way Handshake, Slow Start, UDP 데이터그램의 차이를 바탕으로 HTTP 버전별 진화를 설명한다. 아래 글을 먼저 보면 HTTP/2의 한계와 HTTP/3이 UDP를 선택한 이유가 훨씬 선명하게 연결된다.
 
-- [TCP와 UDP: 포트, 핸드셰이크, 스트림, 흐름 제어와 연결 종료](/network/tcp-and-udp/): L4 헤더 구조, 4-Tuple, 바이트 스트림 프레이밍, 흐름 제어와 혼잡 제어 정리
+- [TCP와 UDP](/network/tcp-and-udp/): L4 헤더 구조, 4-Tuple, 바이트 스트림 프레이밍, 흐름 제어와 혼잡 제어 정리
 - [IP 주소와 서브넷, CIDR, 라우팅 테이블이 동작하는 원리](/network/ip-subnet-cidr-routing/): IPv4 주소 구조와 라우팅 테이블의 경로 선택 원리
 </div>
 

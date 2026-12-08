@@ -1,5 +1,5 @@
 ---
-title: "VPN이란 무엇인가: 패킷이 터널을 통과하는 원리"
+title: "VPN이란 무엇인가"
 date: 2026-12-07 00:00:00 +0900
 permalink: /network/what-is-vpn/
 excerpt: "공용 인터넷 위에 암호화된 사설 경로를 만드는 VPN의 동작 원리를 TUN 인터페이스, 라우팅 테이블, 캡슐화, SNAT, MTU 관점에서 정리한다."
@@ -15,7 +15,7 @@ toc: true
 
 - [허브, 스위치, 라우터, 게이트웨이의 차이](/network/hub-switch-router-gateway/): L3 라우터와 경계 게이트웨이의 역할 정리
 - [IP 주소와 서브넷, CIDR, 라우팅 테이블이 동작하는 원리](/network/ip-subnet-cidr-routing/): `/24`, `/32`, `0.0.0.0/0` 표기와 Longest Prefix Match 동작 원리
-- [TCP와 UDP: 포트, 핸드셰이크, 스트림, 흐름 제어와 연결 종료](/network/tcp-and-udp/): L4 포트, UDP 데이터그램, TCP 연결과 흐름 제어의 차이 정리
+- [TCP와 UDP](/network/tcp-and-udp/): L4 포트, UDP 데이터그램, TCP 연결과 흐름 제어의 차이 정리
 </div>
 
 카페 와이파이나 재택 환경에서 사내 서버에 접속할 때 보통 VPN을 켠다. 사용자 입장에서는 버튼 하나 누르면 사내망이 열리는 도구처럼 보인다. 네트워크 관점에서 안쪽을 들여다보면 운영체제의 라우팅 테이블과 가상 인터페이스, 패킷 캡슐화, 주소 변환이 순서대로 맞물려 돌아가는 구조다.

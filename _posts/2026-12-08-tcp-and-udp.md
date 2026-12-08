@@ -1,5 +1,5 @@
 ---
-title: "TCP와 UDP: 포트, 핸드셰이크, 스트림, 흐름 제어와 연결 종료"
+title: "TCP와 UDP"
 date: 2026-12-08 00:00:00 +0900
 permalink: /network/tcp-and-udp/
 excerpt: "L4 전송 계층의 포트와 4-Tuple, UDP 8바이트와 TCP 20~60바이트 헤더 구조, 데이터그램과 바이트 스트림의 차이, 3-Way 및 4-Way Handshake, 흐름 제어와 혼잡 제어, TIME_WAIT과 CLOSE_WAIT 장애 패턴을 정리한다."
