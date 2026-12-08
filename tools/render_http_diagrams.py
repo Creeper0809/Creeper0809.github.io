@@ -608,8 +608,96 @@ def render_handshake_rtt() -> None:
     save_retina(img, OUT / "http-handshake-rtt.png", W, H)
 
 
+# ============================================================
+# 4. HTTP/2 Binary Frame Format (Strict Monochrome, RFC 9113)
+# ============================================================
+def render_http2_frame_mono() -> None:
+    W, H = 980, 340
+    img = Image.new("RGBA", (W * S, H * S), WHITE)
+    d = ImageDraw.Draw(img)
+
+    # Pure monochrome palette
+    BLACK = (15, 23, 42, 255)
+    GRAY_TEXT = (71, 85, 105, 255)
+    GRAY_FILL = (244, 246, 248, 255)
+    GRAY_LINE = (148, 163, 184, 255)
+
+    # 32 bits * 22px = 704px wide; x0 = 56 -> ends at 760 (right room 760..940 for 9-byte bracket)
+    x0 = 56
+    bw = 22  # px per bit
+    gw = 32 * bw  # 704
+
+    # Bit ruler along top (0, 1, 8, 16, 24, 31)
+    y_ruler = 40
+    for bit, label in [(0, "0"), (1, "1"), (8, "8"), (16, "16"), (24, "24"), (31, "31")]:
+        bx = x0 + (bit * bw if bit < 31 else gw)
+        anc = "lb" if bit == 0 else ("rb" if bit == 31 else "mb")
+        d.text((sc(bx), sc(y_ruler - 6)), label, font=mono(10.5, "SemiBold"), fill=GRAY_TEXT, anchor=anc)
+        d.line((sc(bx), sc(y_ruler), sc(bx), sc(y_ruler + 5)), fill=GRAY_LINE, width=max(1, sc(1.2)))
+
+    def mono_cell(x: float, y: float, w: float, h: float, title: str, sub: str | None = None,
+                  fill=WHITE, dashed: bool = False) -> None:
+        if dashed:
+            d.rectangle((sc(x), sc(y), sc(x + w), sc(y + h)), fill=fill)
+            dashed_line(d, x, y, x + w, y, color=BLACK, width=1.6, dash=7, gap=4)
+            dashed_line(d, x, y + h, x + w, y + h, color=BLACK, width=1.6, dash=7, gap=4)
+            dashed_line(d, x, y, x, y + h, color=BLACK, width=1.6, dash=7, gap=4)
+            dashed_line(d, x + w, y, x + w, y + h, color=BLACK, width=1.6, dash=7, gap=4)
+        else:
+            d.rectangle((sc(x), sc(y), sc(x + w), sc(y + h)), fill=fill, outline=BLACK, width=max(1, sc(1.6)))
+        if sub:
+            draw_centered_text(d, x + w / 2, y + h / 2 - 8, title, mono(12, "Bold"), fill=BLACK)
+            draw_centered_text(d, x + w / 2, y + h / 2 + 10, sub, mono(9.5, "Regular"), fill=GRAY_TEXT)
+        else:
+            draw_centered_text(d, x + w / 2, y + h / 2, title, mono(12, "Bold"), fill=BLACK)
+
+    y0 = 48
+    rh = 58
+
+    # Row 0: Length (24 bits)
+    mono_cell(x0, y0, 24 * bw, rh, "Length", "24 bits", fill=GRAY_FILL)
+
+    # Row 1: Type (8 bits) | Flags (8 bits)
+    y1 = y0 + rh
+    mono_cell(x0, y1, 8 * bw, rh, "Type", "8 bits", fill=GRAY_FILL)
+    mono_cell(x0 + 8 * bw, y1, 8 * bw, rh, "Flags", "8 bits", fill=GRAY_FILL)
+
+    # Row 2: R (1 bit) | Stream Identifier (31 bits)
+    y2 = y1 + rh
+    mono_cell(x0, y2, 1 * bw, rh, "R", None, fill=WHITE)
+    mono_cell(x0 + 1 * bw, y2, 31 * bw, rh, "Stream Identifier", "31 bits", fill=GRAY_FILL)
+
+    # Double separator line between 9-byte header and payload (classic RFC convention)
+    y_sep = y2 + rh
+    d.line((sc(x0), sc(y_sep + 3), sc(x0 + gw), sc(y_sep + 3)), fill=BLACK, width=max(1, sc(1.6)))
+
+    # Row 3: Frame Payload (0 ... Length)
+    y3 = y_sep + 8
+    rh3 = 68
+    mono_cell(x0, y3, gw, rh3, "Frame Payload", "0 ... Length bytes", fill=WHITE, dashed=True)
+
+    # Right-side dimension brackets
+    bx = x0 + gw + 24
+    # 9-byte header bracket (y0..y_sep)
+    d.line((sc(bx - 6), sc(y0 + 2), sc(bx), sc(y0 + 2)), fill=BLACK, width=max(1, sc(1.6)))
+    d.line((sc(bx), sc(y0 + 2), sc(bx), sc(y_sep - 2)), fill=BLACK, width=max(1, sc(1.6)))
+    d.line((sc(bx - 6), sc(y_sep - 2), sc(bx), sc(y_sep - 2)), fill=BLACK, width=max(1, sc(1.6)))
+    d.text((sc(bx + 12), sc((y0 + y_sep) / 2 - 8)), "Frame Header", font=mono(11, "Bold"), fill=BLACK, anchor="lm")
+    d.text((sc(bx + 12), sc((y0 + y_sep) / 2 + 10)), "9 bytes fixed", font=mono(9.5, "Regular"), fill=GRAY_TEXT, anchor="lm")
+
+    # Payload bracket (y3..y3+rh3)
+    d.line((sc(bx - 6), sc(y3 + 2), sc(bx), sc(y3 + 2)), fill=GRAY_TEXT, width=max(1, sc(1.4)))
+    d.line((sc(bx), sc(y3 + 2), sc(bx), sc(y3 + rh3 - 2)), fill=GRAY_TEXT, width=max(1, sc(1.4)))
+    d.line((sc(bx - 6), sc(y3 + rh3 - 2), sc(bx), sc(y3 + rh3 - 2)), fill=GRAY_TEXT, width=max(1, sc(1.4)))
+    d.text((sc(bx + 12), sc(y3 + rh3 / 2 - 8)), "Payload", font=mono(11, "Bold"), fill=BLACK, anchor="lm")
+    d.text((sc(bx + 12), sc(y3 + rh3 / 2 + 10)), "variable", font=mono(9.5, "Regular"), fill=GRAY_TEXT, anchor="lm")
+
+    save_retina(img, OUT / "http2-frame-format.png", W, H)
+
+
 if __name__ == "__main__":
     render_stack_evolution()
     render_hol_blocking()
     render_handshake_rtt()
-    print("Rendered 3 HTTP diagrams to", OUT)
+    render_http2_frame_mono()
+    print("Rendered 4 HTTP diagrams to", OUT)
