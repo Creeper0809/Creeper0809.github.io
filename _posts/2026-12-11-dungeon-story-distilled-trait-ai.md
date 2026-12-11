@@ -1,10 +1,11 @@
 ---
-title: "[DungeonStory 개발기] 90KB 듀얼 인코더로 주민의 후천적 특성을 조립하는 방법"
+title: "[DungeonStory 개발기] 듀얼 인코더를 통한 캐릭터의 후천적 특성 생성"
 date: 2026-12-11 13:45:00 +0900
 permalink: /gamedev/dungeon-story-distilled-trait-ai/
-excerpt: "고정 조건표나 무거운 로컬 LLM 대신, 게임 규칙의 4단계 파워 예산 계산과 대형 모델의 판단을 증류한 90KB 듀얼 인코더를 결합해 주민의 후천적 특성 SO를 조립하는 방법을 정리한다. 실제 Unity 코드 발췌와 25개 기본 의미 축, 오픈 WorldTagSO 공명 구조까지 함께 다룬다."
+excerpt: "고정 조건표나 무거운 로컬 LLM 대신, 게임 규칙의 4단계 파워 예산 계산과 대형 모델의 판단을 증류한 90KB 듀얼 인코더를 결합해 캐릭터의 후천적 특성 SO를 조립하는 방법을 정리한다. 실제 Unity 코드 발췌와 25개 기본 의미 축, 오픈 WorldTagSO 공명 구조까지 함께 다룬다."
 categories: ["게임 개발"]
 tags: ["DungeonStory", "Unity", "개발일지", "AI", "지식 증류", "모드 지원"]
+math: true
 toc: true
 toc_sticky: true
 ---
@@ -23,23 +24,29 @@ toc_sticky: true
 
 그래서 게임 규칙은 파워 예산만 계산하고, AI는 그 예산 안에서 부품의 내용과 조합을 결정하도록 경계를 그었다. 이 계산은 아래 4단계로 이어진다.
 
-## 1단계: 주민 경험 강도 계산
+### 1단계: 주민 경험 강도 계산
 
 가장 먼저 주민이 얼마나 강렬한 경험을 쌓았는지 `0.0`에서 `1.0` 사이의 값인 `intensity`(경험 강도)로 계산한다. Unity의 `ResidentJournal`에는 주민이 직접 겪은 중요 사건 목록(`important`), 최근 활동 기록(`recent`), 그리고 소문 기억(`memories`)이 저장돼 있다. 별도의 저장 필드를 늘리지 않고 이 기록에서 경험 강도를 바로 유도한다.
 
 각 사건 정의(`ResidentJournalEventSO`)에는 사건 자체의 강렬함 가중치인 `ExperienceIntensity`가 들어 있다. 침공 생존이나 중상 극복은 높고, 평범한 일상은 낮다. 본인이 직접 겪은 사건은 같은 일을 끝없이 반복해 점수를 부풀리지 못하도록 누적 횟수 `Count`에 로그 체감을 건다.
 
-$$\text{직접 기여} = \text{ExperienceIntensity} \times \left(1 + \log_2(\text{Count})\right)$$
+$$
+\text{직접 기여} = \text{ExperienceIntensity} \times \left(1 + \log_2(\text{Count})\right)
+$$
 
 같은 사건을 1회 겪으면 1.0배, 2회는 2.0배, 4회는 3.0배, 8회는 4.0배, 16회는 5.0배로 증가 폭이 점점 줄어든다.
 
 소문 기억(`memories`)에는 그 소문이 몇 단계를 거쳐 전해졌는지 나타내는 전달 횟수 `Hops`가 기록된다. `Hops == 0`이면 현장에서 직접 눈으로 목격한 사건이고, `Hops >= 1`이면 남에게 전해 들은 소문이다. 현장에서 직접 목격했고 아직 기억이 유효하며(`Alive(now)`), 본인의 직접 기록과 중복되지 않을 때만 소문 규칙의 목격 반영 배율(`WitnessIntensityScale`)을 곱해 더한다. 남에게 전해 들은 소문은 `0`으로 처리해 경험 강도를 부풀리지 않는다.
 
-$$\text{목격 기여} = \text{ExperienceIntensity} \times \text{WitnessIntensityScale}$$
+$$
+\text{목격 기여} = \text{ExperienceIntensity} \times \text{WitnessIntensityScale}
+$$
 
 이렇게 모은 원점수 합계 `raw`를 마지막에 지수 포화 곡선으로 압축해 `0.0`에서 `1.0` 사이의 최종 경험 강도 `intensity`를 얻는다.
 
-$$\text{intensity} = 1 - e^{-\text{raw}}$$
+$$
+\text{intensity} = 1 - e^{-\text{raw}}
+$$
 
 `raw`가 `0.0`이면 `0.00`, `0.3`이면 `0.26`, `0.8`이면 `0.55`, `1.5`면 `0.78`, `2.5`면 `0.92`가 된다. 실제 Unity C# 코드는 다음과 같다.
 
@@ -75,11 +82,13 @@ internal double ReadExperienceIntensity(double now)
 
 학습용 Colab 노트북에서는 실제 게임 저널 대신 45차원 주민 벡터의 생애 이력 중 가장 높은 3개 핵심 경험과 숙련 직업 최고치를 조합해 같은 `0.0 ~ 1.0` 범위의 `intensity`를 만든다.
 
-## 2단계: 경험 강도를 허용 파워 예산으로 변환
+### 2단계: 경험 강도를 허용 파워 예산으로 변환
 
 구한 경험 강도 `intensity`를 바탕으로 그 주민이 감당할 수 있는 특성 파워의 하한선(`p_min`)과 상한선(`p_max`)을 계산한다.
 
-$$p_{\min} = 0.20 + 0.35 \times \text{intensity}, \qquad p_{\max} = 0.85 + 0.90 \times \text{intensity}$$
+$$
+p_{\min} = 0.20 + 0.35 \times \text{intensity}, \qquad p_{\max} = 0.85 + 0.90 \times \text{intensity}
+$$
 
 경험 강도에 따라 허용 예산과 실제로 나올 수 있는 부품 조합의 폭이 자연스럽게 달라진다.
 
@@ -92,13 +101,15 @@ $$p_{\min} = 0.20 + 0.35 \times \text{intensity}, \qquad p_{\max} = 0.85 + 0.90 
 
 이 구간 덕분에 갓 온 신입에게는 과도한 희귀 능력이 붙지 않고, 격전이나 극한 환경을 버텨낸 베테랑은 별도의 분야 잠금 규칙 없이도 고파워 희귀 모듈을 자연스럽게 감당할 수 있다.
 
-## 3단계: 특성 하나의 총 파워 점수 계산
+### 3단계: 특성 하나의 총 파워 점수 계산
 
 Unity의 특성 자산(`ResidentTraitSO`)은 여러 개의 효과 부품(`ResidentTraitEffectSO`)과 발동 조건(`ResidentTraitConditionSO`)을 조립해 만든다.
 
 효과 부품 하나하나에는 밸런스 가격을 뜻하는 `PowerValue`가 들어 있다. 일반 장점은 `+0.60 ~ +0.75`, 고파워 희귀 모듈은 `+1.05 ~ +1.25`, 낯가림이나 얕은 잠 같은 트레이드오프 부품은 `-0.25 ~ -0.35`다. 조건 SO에는 그 조건이 얼마나 까다로운지 나타내는 할인 배율 `PowerScale`이 들어 있다. 예를 들어 추운 환경 조건은 `0.55`, 야간(20~05시) 조건은 `0.60`, 실내 조건은 `0.70`으로 잡아 두었다. 조건이 붙은 효과는 상시 효과보다 발동 시간이 짧으므로 파워 가격을 자동으로 할인해 준다.
 
-$$\text{PowerValue} = \sum \text{상시 효과의 PowerValue} + \sum \Big(\text{조건의 PowerScale} \times \sum \text{조건부 효과의 PowerValue}\Big)$$
+$$
+\text{PowerValue} = \sum \text{상시 효과의 PowerValue} + \sum \Big(\text{조건의 PowerScale} \times \sum \text{조건부 효과의 PowerValue}\Big)
+$$
 
 실제로 계산해 보면 다음과 같다. 상시 효과로 `[희귀] 대장인 건설 ×1.35` (`+1.15`)와 `우울 -0.06` (`-0.30`)을 넣고, `[야간 20~05시 (PowerScale 0.60)]` 조건 아래에 `운반 ×1.20` (`+0.50`)을 붙이면 총 파워 점수는 `1.15 + (-0.30) + (0.60 × 0.50) = +1.15`가 된다.
 
@@ -138,7 +149,7 @@ private static ResidentTraitEffect[] CompileEffects(
 }
 ```
 
-## 4단계: AI가 예산 안에서 부품을 고르고 맞추는 절차
+### 4단계: AI가 예산 안에서 부품을 고르고 맞추는 절차
 
 이제 경량 AI 모델이 각 부품의 적합도 확률을 내놓으면, 조합기(`compose_distilled_trait`)가 아래 순서대로 부품을 고르고 `[p_min, p_max]` 예산에 맞춘다.
 
@@ -171,7 +182,9 @@ while total_power(chosen) > max_budget + 1e-6 and guard < 8:
 
 이 4단계에서 쓰이는 예산 계수(`0.20`, `0.35`, `0.85`, `0.90`)나 채택 기준 확률은 추후 Unity의 `ResidentRoutineSO` 같은 불변 설정 SO로 옮겨 두면 코드 수정 없이 밸런스를 바로 조정할 수 있다.
 
-## 큰 모델의 판단을 90KB 학생 모델로 증류하기
+## 지식 증류와 90KB 듀얼 인코더
+
+### 큰 모델의 판단을 90KB 학생 모델로 증류하기
 
 4단계 조합기가 쓰게 될 각 부품의 확신도(`e_prob`), 칭호, 성격 변화, 각성 일지를 만들어 내는 쪽이 경량 학생 모델이다. 복합 생애 이력을 읽고 맥락에 맞는 조합을 고르는 일은 오프라인 GPU 환경에서 대형 언어 모델(교사)에게 맡기고, 그 판단 결과만 작은 신경망(학생)에 옮겨 담는 지식 증류(Knowledge Distillation) 방식을 택했다.
 
@@ -183,7 +196,7 @@ Colab 학습 파이프라인에서는 GPU VRAM에 맞춰 교사 모델을 자동
 
 신경망 내부 활성화 함수는 전부 `ReLU`만 사용한다. Unity에 얹을 때 ONNX 런타임이나 외부 ML 패키지 없이 순수 C# 행렬 곱과 `Mathf.Max(0f, x)`만으로 추론을 끝낼 수 있고, 순수 신경망 가중치 크기도 float32 기준 90.2KB에 그친다.
 
-## 모드 SO를 재학습 없이 받아들이는 듀얼 인코더
+### 모드 SO를 재학습 없이 받아들이는 듀얼 인코더
 
 학생 모델을 처음 구성할 때 부품 출력층은 `Linear(64, 30)`처럼 바닐라 SO 개수에 고정된 분류 헤드였다. 이 방식은 개발 도중 바닐라 SO를 하나 추가하거나 모더가 새로운 특성 부품 SO를 만들어 넣는 순간 출력 차원이 어긋나 모델 전체를 다시 학습해야 한다.
 
@@ -213,6 +226,8 @@ class DistilledLifeAI(nn.Module):
 
 ## 25개 기본 의미 축과 오픈 WorldTagSO 공명
 
+### 실제 스탯 기반 25개 기본 의미 축
+
 듀얼 인코더를 만들고 나면 바로 다음 질문이 따라온다. 새 SO가 늘어나도 재학습은 필요 없지만, **부품 의미 벡터(`part_sem`)의 입력 차원 자체에 없는 새 태그가 필요하면 어떻게 되는가**다.
 
 부품 인코더의 첫 번째 층 `part_fc1`은 고정된 차원을 받는다. 그래서 기본 의미 축은 처음부터 게임 전체 시스템을 덮는 기저로 넓게 잡아 두어야 한다. 실제 프로젝트의 `Assets/Settings/World`에 등록된 `PerformanceFormulaSO` 스탯과 최근 구현한 위생·배관·퇴비 시스템을 전수 확인해 25개 기본 의미 축을 확정했다. 여기에 SO의 `powerValue`에서 자동으로 채워지는 `is_positive`(장점이면 `+1`, 개성·트레이드오프면 `-1`)와 `power_norm`(파워를 `1.5`로 나눈 정규화 크기) 2축을 더해 총 27차원이 된다.
@@ -228,11 +243,15 @@ class DistilledLifeAI(nn.Module):
 
 신경망 학습에서 주의할 점이 하나 있다. 25개 축을 만들어 두고도 학습용 SO 풀에 한 번도 쓰이지 않는 축이 남으면, 그 축의 가중치는 경사 하강을 받지 못해 랜덤값으로 남는다. 그래서 바닐라 학습 SO 풀을 52종(일반 29, 희귀 10, 트레이드오프 13)으로 넓혀 25개 축 모두가 최소 2개 이상의 SO에 연결되도록 맞췄다.
 
+### 25축 바깥의 모드 태그를 처리하는 오픈 공명 채널
+
 그럼에도 모더가 이 25개 축에 없는 새 메커닉을 만들 수 있다. 예를 들어 낚시 모드를 추가하면서 `#mod:fishing`이라는 새 `WorldTagSO`를 만드는 경우다. 기본 25축 조합(`nature_farm + solitude + cold_hardy`)만으로는 겨울밤에 혼자 낚시만 80번 한 주민과 겨울밤에 혼자 요리만 80번 한 주민을 정밀하게 가르기 어렵다.
 
 이를 보완하기 위해 최종 적합도를 두 채널의 합으로 설계했다.
 
-$$\text{Score}(R, P) = \text{DualEncoder}(R_{\text{45D}}, P_{\text{27D}}) + \alpha \cdot \text{OpenTagResonance}(R_{\text{일지 태그}}, P_{\text{SO 태그}})$$
+$$
+\text{Score}(R, P) = \text{DualEncoder}(R_{\text{45D}}, P_{\text{27D}}) + \alpha \cdot \text{OpenTagResonance}(R_{\text{일지 태그}}, P_{\text{SO 태그}})
+$$
 
 첫 번째 채널은 90KB 듀얼 인코더로, 25개 기본 축에서 성격과 환경, 트레이드오프, 바닐라 특성과의 조합을 추론한다. 두 번째 채널인 **오픈 `WorldTagSO` 공명**은 고정 차원이 없는 사전 기반 대조다. 모더가 새 `WorldTagSO`(`#mod:fishing`)를 만들어 일지 이벤트 SO(물고기 낚음)와 특성 부품 SO(강태공) 양쪽에 달아 두면, 런타임에 주민 일지에 쌓인 태그 빈도(`resident_open_tags`)와 부품 SO에 붙은 태그(`open_tags`)가 겹치는 비율만큼 공명 보너스(`OPEN_TAG_RESONANCE_ALPHA`)를 로짓에 직접 더한다.
 
