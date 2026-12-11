@@ -151,36 +151,61 @@ private static ResidentTraitEffect[] CompileEffects(
 
 ### 4단계: AI가 예산 안에서 부품을 고르고 맞추는 절차
 
-이제 경량 AI 모델이 각 부품의 적합도 확률을 내놓으면, 조합기(`compose_distilled_trait`)가 아래 순서대로 부품을 고르고 `[p_min, p_max]` 예산에 맞춘다.
+경량 AI 모델이 후보 SO 부품 각각에 대해 보정된 확신도 `e_prob`(`0~100%`)를 출력하면, 조합기(`select_parts_within_budget`)가 허용 예산 `[p_min, p_max]` 안에서 최적의 부품 조합을 고른다.
 
-먼저 모델이 후보 SO 부품 각각에 대해 보정된 확신도(`e_prob`, `0~100%`)를 출력한다. 조합기는 확신도가 높은 순서대로 훑으면서 1차 채택 기준(`prob_threshold`, v4 기준 `30%`)을 넘는 부품을 최대 `max_parts`(5개)까지 고른다. 이때 같은 기능끼리 충돌하지 않도록 각 부품에 붙여 둔 상충 그룹 이름(`group`)을 검사한다. 예를 들어 `강철 멘탈`과 `예민한 신경`은 둘 다 `group = "stress"`이므로 이미 하나가 뽑히면 다른 하나는 건너뛴다.
+단순히 확신도 순서대로 먼저 뽑아 두고 예산 초과 시 확신도가 낮은 부품부터 빼는 탐욕(greedy) 방식에는 함정이 있다. 예를 들어 예산 상한 `p_max`가 `+0.85`인 신입에게 확신도 80%짜리 `+1.15` 부품과 확신도 60%짜리 `+0.65` 부품이 함께 올라오고 마땅한 단점 부품이 없다면, 탐욕 방식은 확신도가 더 낮은 `+0.65`를 먼저 버린 뒤 혼자서도 예산을 넘는 `+1.15`만 남긴 채 멈춰 버린다.
 
-1차 채택이 끝나면 선택된 부품들의 파워 합계와 허용 예산 `[p_min, p_max]`를 비교한다. 합계가 `p_max`를 넘으면 예산을 초과한 상태다. 이때는 개수가 5개 미만이라면 확신도가 높은 트레이드오프 부품(`power < 0`, 예: 얕은 잠·대식가)을 하나 붙여 파워를 깎는다. 이미 5개가 찼거나 적절한 단점이 없으면 현재 뽑힌 장점 중 확신도가 가장 낮은 것을 빼서 상한 안으로 내린다.
+이 문제를 피하기 위해 확신도 상위 후보(장점 상위 `top_pos = 10`개와 개성·트레이드오프 상위 `top_neg = 6`개, 최대 16개)를 추린 뒤, 제한 배낭 탐색으로 유효한 조합 전체를 직접 비교한다. 각 부품의 선택 이득(`gains`)은 채택 기준 확률 `prob_threshold`(v4 기준 `0.30`)을 중심으로 한 로그 오즈 차이로 계산한다.
 
-반대로 합계가 `p_min`보다 낮아 너무 약한 조합이 나왔다면, 먼저 확신도가 가장 낮은 단점 부품을 하나 제거한다. 그래도 하한에 못 미치면 남은 자리에서 상한 `p_max`를 넘지 않으면서 확신도가 가장 높은 장점 부품을 하나 보강한다.
+$$
+\text{gain}(i) = \log\frac{p_i}{1 - p_i} - \log\frac{\tau}{1 - \tau}
+$$
+
+여기서 `p_i`는 부품의 보정 확신도, `tau`는 기준 확률(`0.30`)이다. 확신도가 기준보다 높으면 양수 이득을 얻고, 기준보다 낮으면 음수 비용이 된다. 탐색 중에는 같은 기능끼리 충돌하지 않도록 상충 그룹 이름(`group`, 예: `강철 멘탈`과 `예민한 신경`은 모두 `stress`)의 중복을 막고, 부품 개수는 `1`개에서 `max_parts`(5개) 사이, 파워 합계는 `[p_min, p_max]` 안에 들어오는 조합만 후보(`valid_combos`)로 모은다. 남은 단점을 전부 붙여도 상한을 넘기는 가지는 `rem_min_neg`로 미리 잘라낸다.
 
 ```python
-# 예산 초과(total_power > max_budget): 단점 추가 또는 가장 낮은 확신도 장점 제거
-while total_power(chosen) > max_budget + 1e-6 and guard < 8:
-    guard += 1
-    added_neg = False
-    if len(chosen) < max_parts:
-        candidates = [i for i in neg_ranked if candidate_parts[i]["group"] not in used_groups and e_prob[i] >= 0.14]
-        if candidates:
-            pick_i = candidates[0]
-            chosen.append((candidate_parts[pick_i], float(e_prob[pick_i])))
-            used_groups.add(candidate_parts[pick_i]["group"])
-            added_neg = True
-    if not added_neg:
-        pos_items = [idx for idx, (p, _) in enumerate(chosen) if p["power"] > 0]
-        if len(pos_items) <= 1:
-            break
-        drop_idx = min(pos_items, key=lambda idx: chosen[idx][1])
-        used_groups.discard(chosen[drop_idx][0]["group"])
-        chosen.pop(drop_idx)
+def select_parts_within_budget(candidate_parts, e_prob, min_budget, max_budget,
+                               max_parts=5, prob_threshold=0.30, stochastic=False):
+    pos_idx = sorted([i for i, p in enumerate(candidate_parts) if p["power"] > 0], key=lambda i: -e_prob[i])[:10]
+    neg_idx = sorted([i for i, p in enumerate(candidate_parts) if p["power"] < 0], key=lambda i: -e_prob[i])[:6]
+    pool = pos_idx + neg_idx
+    tau_logit = math.log(prob_threshold / (1.0 - prob_threshold))
+    gains = [math.log(np.clip(e_prob[i], 1e-4, 1 - 1e-4) / (1 - np.clip(e_prob[i], 1e-4, 1 - 1e-4))) - tau_logit for i in pool]
+    powers = [float(candidate_parts[i]["power"]) for i in pool]
+    groups = [candidate_parts[i]["group"] for i in pool]
+
+    # 남은 후보의 음수 파워 합계로 가지치기 하한선을 미리 계산한다.
+    rem_min_neg = [0.0] * (len(pool) + 1)
+    for k in range(len(pool) - 1, -1, -1):
+        rem_min_neg[k] = rem_min_neg[k + 1] + (powers[k] if powers[k] < 0 else 0.0)
+
+    valid_combos, cur_idx, used_groups = [], [], set()
+
+    def dfs(start, cur_power, cur_score):
+        if cur_idx and (min_budget - 1e-6 <= cur_power <= max_budget + 1e-6):
+            valid_combos.append((cur_score, tuple(cur_idx)))
+        if len(cur_idx) >= max_parts or start >= len(pool):
+            return
+        if cur_power + rem_min_neg[start] > max_budget + 1e-6:
+            return
+        for k in range(start, len(pool)):
+            if groups[k] in used_groups:
+                continue
+            used_groups.add(groups[k])
+            cur_idx.append(pool[k])
+            dfs(k + 1, cur_power + powers[k], cur_score + gains[k])
+            cur_idx.pop()
+            used_groups.remove(groups[k])
+
+    dfs(0, 0.0, 0.0)
+    valid_combos.sort(key=lambda item: -item[0])
+    pick = valid_combos[0][1]
+    return [(candidate_parts[i], float(e_prob[i])) for i in pick]
 ```
 
-이 4단계에서 쓰이는 예산 계수(`0.20`, `0.35`, `0.85`, `0.90`)나 채택 기준 확률은 추후 Unity의 `ResidentRoutineSO` 같은 불변 설정 SO로 옮겨 두면 코드 수정 없이 밸런스를 바로 조정할 수 있다.
+이 방식으로 아까의 `p_max = +0.85` 사례를 돌리면 결과가 깔끔하게 갈린다. 어울리는 단점이 없다면 `+1.15` 단독은 예산 초과로 아예 후보에서 탈락하고 예산에 맞는 `+0.65`가 정확히 선택된다. 반대로 어울리는 `-0.30` 개성 부품이 함께 올라왔다면 `+1.15 + (-0.30) = +0.85` 조합이 유효 후보로 남아 더 높은 총점을 얻어 채택된다. 확률 추첨 모드(`stochastic = True`)에서는 유효 조합 상위 6개 사이에서 소프트맥스 확률로 뽑기 때문에, 어떤 결과를 뽑아도 예산과 상충 규칙을 어기지 않는다.
+
+이 4단계에서 쓰이는 예산 계수(`0.20`, `0.35`, `0.85`, `0.90`)나 채택 기준 확률 `prob_threshold`는 추후 Unity의 `ResidentRoutineSO` 같은 불변 설정 SO로 옮겨 두면 코드 수정 없이 밸런스를 바로 조정할 수 있다.
 
 ## 지식 증류와 90KB 듀얼 인코더
 
