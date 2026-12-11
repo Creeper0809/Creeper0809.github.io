@@ -22,7 +22,7 @@
     <label><input type="checkbox" data-shadow="polygon" checked>시야 다각형·교점</label>
   </div>
   <div class="shadow-board">
-    <canvas data-shadow="canvas" tabindex="0" aria-describedby="shadow-help">시뮬레이션을 보려면 Canvas를 지원하는 브라우저가 필요합니다.</canvas>
+    <canvas data-shadow="canvas" tabindex="0">시뮬레이션을 보려면 Canvas를 지원하는 브라우저가 필요합니다.</canvas>
   </div>
   <div class="shadow-key" aria-label="색상 설명">
     <span><i style="background:#fff0b8"></i>빛</span>
@@ -35,13 +35,7 @@
     <div class="shadow-metric"><span>벽의 넓이</span><output data-shadow="walls"></output></div>
     <div class="shadow-metric"><span>그림자 넓이 ≈</span><output data-shadow="shadow"></output></div>
   </div>
-  <p id="shadow-help" class="shadow-status" data-shadow="status" role="status">칸을 누르거나 드래그해 벽을 그리세요. 벽에서 시작하면 지웁니다. 광원도 직접 드래그할 수 있습니다. 키보드에서는 방향키로 선택하고 Enter로 편집합니다.</p>
-  <details>
-    <summary>직접 입력하기</summary>
-    <label class="shadow-input-label" for="shadow-input">첫 줄에 행·열 수, 다음 줄부터 방을 입력한다. 빈 칸은 ., 벽은 #, 광원은 *다. 가로·세로 최대 20칸이다.</label>
-    <textarea id="shadow-input" data-shadow="input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="shadow-help"></textarea>
-    <button type="button" data-shadow="apply">방 적용</button>
-  </details>
+  <span class="shadow-sr-only" data-shadow="status" role="status"></span>
   <noscript><p>JavaScript를 켜면 벽과 광원을 움직이며 넓이를 계산할 수 있습니다.</p></noscript>
 </div>
 <script src="{{ '/assets/js/shadow-simulator.js' | relative_url }}" defer></script>

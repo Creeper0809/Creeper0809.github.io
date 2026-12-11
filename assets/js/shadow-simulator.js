@@ -119,13 +119,12 @@
   var canvas = el('canvas'), ctx = canvas.getContext('2d');
   var room = parseRoom(presets[0]), initial = presets[0], data, history = [];
   var tool = 'wall', drag = null, cursor = { x: 0, y: 0 }, scale, raf = 0;
-  var input = el('input'), status = el('status');
+  var status = el('status');
   function serialize() { return room.length + ' ' + room[0].length + '\n' + room.map(function (r) { return r.join(''); }).join('\n'); }
   function remember() { history.push(serialize()); if (history.length > 40) history.shift(); }
   function tell(message) { status.textContent = message; }
   function refresh() {
     data = calculate(room);
-    input.value = serialize();
     el('lit').textContent = data.lit.toFixed(6);
     el('shadow').textContent = data.shadow.toFixed(6);
     el('walls').textContent = data.walls;
@@ -236,10 +235,6 @@
   el('reset').addEventListener('click', function () { remember(); room = parseRoom(initial); cursor = { x: 0, y: 0 }; refresh(); tell('처음 배치로 되돌렸습니다.'); });
   el('undo').addEventListener('click', function () { if (history.length) { room = parseRoom(history.pop()); cursor = { x: 0, y: 0 }; refresh(); tell('이전 배치로 되돌렸습니다.'); } });
   el('clear').addEventListener('click', function () { remember(); room.forEach(function (row) { row.forEach(function (ch, i) { if (ch === '#') row[i] = '.'; }); }); refresh(); tell('벽을 모두 지웠습니다.'); });
-  el('apply').addEventListener('click', function () {
-    try { var next = parseRoom(input.value); remember(); room = next; initial = serialize(); cursor = { x: 0, y: 0 }; refresh(); tell('입력한 방을 적용했습니다.'); }
-    catch (error) { tell(error.message); }
-  });
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(draw).observe(canvas.parentElement);
   else window.addEventListener('resize', draw);
   refresh();
